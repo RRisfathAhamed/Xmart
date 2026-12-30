@@ -1,0 +1,36 @@
+{
+  "name": "xmart",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack -H 127.0.0.1 -p 3017",
+    "build": "next build --webpack",
+    "start": "next start -H 127.0.0.1 -p 3017",
+    "test": "node --env-file=.env test.cjs",
+    "test:qa": "node --env-file=.env flows.cjs",
+    "seed": "node --env-file=.env seed.cjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@prisma/client": "^6.19.3",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "bwip-js": "^4.11.4",
+    "exceljs": "^4.4.0",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "prisma": "^6.19.3",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}

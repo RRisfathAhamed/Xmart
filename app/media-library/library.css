@@ -1,0 +1,488 @@
+.lib {
+  --rim: 1px solid var(--line);
+  --tile: 13px;
+}
+.lib svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke-width: 1.8;
+}
+.lib button:not(.solid) {
+  font: inherit;
+  color: inherit;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    border-color 0.18s;
+}
+.lib button:not(.solid):hover,
+.lib a:hover {
+  color: var(--hot);
+}
+.lib :is(button, a, input, select):focus-visible,
+.libDrop:focus-within {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+.lib button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.libHead,
+.libHead label,
+.libToggle,
+.libTabs,
+.libPager,
+.libTitle,
+.libMeta,
+.libMeta a,
+.libEntry,
+.libNotice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.libHead label,
+.libHead select,
+.libToggle,
+.libEntry input {
+  background: var(--paper);
+  border: var(--rim);
+  border-radius: 10px;
+  color: var(--ink);
+  height: 42px;
+  font: inherit;
+}
+.libHead label {
+  padding: 0 13px;
+  flex: 1;
+  color: var(--muted);
+  min-width: 0;
+}
+.libHead label input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: var(--ink);
+  font: inherit;
+  height: 38px;
+}
+.libHead select {
+  width: auto;
+  max-width: 100%;
+  padding: 0 12px;
+}
+.libHead .solid {
+  height: 42px;
+  white-space: nowrap;
+}
+.libToggle {
+  padding: 3px;
+  gap: 2px;
+}
+.libToggle button,
+.libTitle button,
+.libPager button,
+.libPreview :is(button, a),
+.libEntry button,
+.libNotice button {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 34px;
+  border-radius: 7px;
+  color: var(--muted);
+}
+.libToggle button[aria-pressed="true"],
+.libNotice {
+  color: var(--hot);
+  background: var(--soft);
+}
+.libTabs {
+  margin: 17px 0 20px;
+  border-bottom: var(--rim);
+  gap: 24px;
+}
+.lib .libTabs button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 0;
+  font-weight: 550;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.lib .libTabs button[aria-pressed="true"] {
+  border-color: var(--orange);
+  color: var(--hot);
+}
+.libTabs small {
+  background: var(--paper);
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 2px 6px;
+  border: var(--rim);
+}
+.libGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 16px;
+}
+.lib .libCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  text-align: left;
+  background: var(--paper);
+  border: var(--rim);
+  border-radius: var(--tile);
+  padding: 7px;
+  overflow: hidden;
+}
+.lib .libCard:hover {
+  border-color: var(--orange);
+}
+.libPhoto,
+.libPreview {
+  background: #f4f5f7;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+  color: #656c77;
+  border-radius: 9px;
+}
+.libPhoto {
+  aspect-ratio: 1.17;
+}
+.libPhoto > svg {
+  width: 30px;
+  height: 30px;
+}
+.libPhoto img,
+.libPreview img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10%;
+  transition: transform 0.32s;
+}
+.libCard:hover img {
+  transform: scale(1.06);
+}
+.libText {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  padding: 12px 7px 7px;
+}
+.libText strong,
+.libText small {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.libText strong {
+  font-weight: 620;
+}
+.lib small,
+.lib p {
+  color: var(--muted);
+  font-size: 12px;
+}
+.libCount {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--paper);
+  border: var(--rim);
+  border-radius: 6px;
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  padding: 3px 6px;
+}
+.libCount svg {
+  width: 13px;
+  height: 13px;
+}
+.libList {
+  grid-template-columns: 100%;
+  gap: 7px;
+}
+.lib .libList .libCard {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.libList .libPhoto {
+  width: 65px;
+  flex-shrink: 0;
+}
+.libList .libText {
+  padding: 0;
+}
+.libList .libCount {
+  position: static;
+  margin-left: auto;
+}
+.libPager {
+  justify-content: flex-end;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.libPager button {
+  background: var(--paper);
+  border: var(--rim);
+}
+.libEmpty {
+  padding: 72px 8px;
+  text-align: center;
+}
+.libEmpty svg {
+  width: 40px;
+  height: 40px;
+  color: var(--hot);
+}
+.libEmpty h3 {
+  margin: 12px;
+}
+.libNotice {
+  border-radius: 9px;
+  padding: 6px 12px;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.libNotice button {
+  margin-left: auto;
+}
+body:has(.libModal[open]) {
+  overflow: hidden;
+}
+.lib dialog.libModal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(544px, 95vw);
+  height: fit-content;
+  max-height: 92dvh;
+  overflow: auto;
+  padding: 20px;
+  border: var(--rim);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 70px #131b2933;
+}
+.libModal::backdrop {
+  background: #0c142570;
+  backdrop-filter: blur(4px);
+}
+.libTitle,
+.libMeta {
+  justify-content: space-between;
+}
+.libTitle h2 {
+  font-size: 20px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.libTitle button {
+  background: var(--wash);
+  flex-shrink: 0;
+}
+.libMeta {
+  font-size: 13px;
+  margin: 6px 0 14px;
+  overflow-wrap: anywhere;
+}
+.libMeta a {
+  color: var(--hot);
+  gap: 4px;
+  white-space: nowrap;
+}
+.libPreview {
+  height: clamp(170px, 35dvh, 340px);
+}
+.libPreview img {
+  padding: 15px;
+}
+.libPreview.enlarged img {
+  transform: scale(1.85);
+}
+.libPreview :is(button, a) {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.libPreview button {
+  right: 55px;
+}
+.libSlots {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin: 12px 0;
+}
+.libSlots button {
+  border: var(--rim);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  grid-template-rows: 44px 20px;
+  min-width: 0;
+  overflow: hidden;
+}
+.libSlots button[aria-pressed="true"] {
+  border-color: var(--orange);
+  background: var(--soft);
+}
+.libSlots img {
+  max-width: 100%;
+  height: 40px;
+  object-fit: contain;
+}
+.libDrop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 24px 6px;
+  border: 1px dashed var(--hot);
+  border-radius: 12px;
+  color: var(--hot);
+  background: var(--soft);
+  text-align: center;
+}
+.libDrop svg {
+  width: 26px;
+  height: 26px;
+}
+.libDrop input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.libModal p {
+  line-height: 1.55;
+  margin: 12px 0 0;
+}
+.libEntry {
+  padding: 10px 0;
+  border-bottom: var(--rim);
+}
+.libEntry img {
+  height: 54px;
+  width: 54px;
+  object-fit: contain;
+  background: white;
+  border-radius: 6px;
+}
+.libEntry > div {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.libEntry input {
+  width: 100%;
+  height: 35px;
+  padding: 0 10px;
+}
+.libEntry .libError {
+  color: var(--hot);
+}
+.libSave {
+  position: sticky;
+  bottom: -20px;
+  background: var(--paper);
+  padding: 10px 0 18px;
+}
+.libSave :is(button, progress) {
+  margin-top: 10px;
+  width: 100%;
+  accent-color: var(--orange);
+}
+@media (max-width: 800px) {
+  .libHead {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .libHead label {
+    flex-basis: 100%;
+  }
+  .libHead select {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    padding: 0 3px;
+  }
+  .libHead .solid {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .libTabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+    margin: 12px 0;
+  }
+  .lib .libTabs button {
+    font-size: 12px;
+    justify-content: space-between;
+  }
+  .libGrid:not(.libList) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .libText {
+    padding: 8px 2px 3px;
+    font-size: 12px;
+  }
+  .libText small {
+    font-size: 11px;
+  }
+  .libCount {
+    right: 8px;
+    top: 8px;
+  }
+  .lib dialog.libModal {
+    padding: 12px;
+  }
+  .libSave {
+    bottom: -12px;
+  }
+  .libSlots small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 400px) {
+  .libHead .solid svg {
+    display: none;
+  }
+  .libToggle button {
+    width: 28px;
+  }
+  .libHead .solid {
+    padding: 0 6px;
+  }
+  .libSlots {
+    gap: 3px;
+  }
+}

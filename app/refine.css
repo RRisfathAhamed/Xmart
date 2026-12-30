@@ -1,0 +1,1109 @@
+.wordmark {
+  width: 118px;
+  max-width: 100%;
+  height: auto;
+  color: #121214;
+  display: block;
+}
+[data-theme="dark"] .logo .wordmark {
+  color: #fafafa;
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orderBody,
+  .serviceChoice,
+  .deposit,
+  details[open] > :not(summary) {
+    animation: openSection 0.24s var(--spring);
+  }
+  .themeSwitch svg,
+  .mobile svg {
+    animation: turnIn 0.28s var(--spring);
+  }
+  .orderTile,
+  .coverage,
+  .serviceChoice,
+  .themeSwitch,
+  .solid,
+  .outline {
+    transition:
+      background 0.2s,
+      color 0.2s,
+      border-radius 0.26s var(--spring),
+      transform 0.18s;
+  }
+  .orderTile:has([aria-expanded="true"]) {
+    border-radius: 22px;
+  }
+  .coverage:has(:checked),
+  .serviceChoice:has(:checked) {
+    border-radius: 17px;
+  }
+  .solid:hover,
+  .outline:hover {
+    border-radius: 19px;
+  }
+  @keyframes turnIn {
+    from {
+      opacity: 0.3;
+      transform: rotate(-55deg) scale(0.66);
+    }
+  }
+  @keyframes openSection {
+    from {
+      opacity: 0.35;
+      transform: translateY(-5px);
+    }
+  }
+}
+.priceStock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+  min-height: 36px;
+  margin-block: 5px;
+}
+.shopTile .priceStock > b {
+  font-weight: 730;
+  letter-spacing: -0.04em;
+  font-size: clamp(14px, 1.17vw, 18px);
+}
+.availability {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: #11674a;
+  white-space: nowrap;
+}
+.unavailable {
+  color: #af372a;
+}
+.picture i,
+.picture .out {
+  display: none !important;
+}
+.sort {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sort > span {
+  margin-right: auto;
+}
+select:not([multiple]) {
+  appearance: none;
+  padding-right: 32px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='9' viewBox='0 0 15 9'%3E%3Cpath fill='none' stroke='%23858380' stroke-width='1.7' d='m2 2 5.5 5L13 2'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 11px center !important;
+  background-size: 13px !important;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+select:focus-visible,
+.serviceChoice:focus-within,
+.coverage:focus-within {
+  outline: 2px solid #ed6d28;
+  outline-offset: 2px;
+}
+.orderTile {
+  padding: 0 !important;
+  scroll-margin-top: 86px;
+  overflow: hidden;
+}
+.orderSummary {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  text-align: left;
+  align-items: center;
+  gap: 14px;
+  padding: 19px 22px;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  font-size: 14px;
+}
+.orderSummary svg:first-child,
+.reviewBill button,
+.newAddress {
+  color: var(--orange);
+}
+.orderSummary time {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 450;
+}
+.orderSummary[aria-expanded="true"],
+.orderSummary:hover {
+  background: var(--pale);
+}
+.orderBody {
+  padding: 20px;
+}
+.orderBody .fulfilment + .trackingDetail {
+  display: none;
+}
+.orderBody > p {
+  overflow-wrap: anywhere;
+}
+.coverage,
+.serviceChoice,
+.bankSettings,
+.reviewBill,
+.deposit {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 16px;
+  background: var(--surface, #fff);
+  color: var(--ink);
+}
+.coverage,
+.serviceChoice,
+.bankDetails,
+.bankSettings > .between,
+.cartCover {
+  display: flex !important;
+  gap: 11px;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+}
+.coverage {
+  margin: 14px 0;
+}
+.coverage svg {
+  color: var(--orange);
+  flex: none;
+}
+.coverage input,
+.serviceChoice input,
+.cartCover input {
+  width: 17px !important;
+  height: 17px;
+  flex: none;
+  margin: 0;
+}
+.coverage:has(:checked),
+.serviceChoice:has(:checked) {
+  border-color: var(--orange);
+  background: var(--pale);
+}
+.coverage small,
+.bankDetails small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-top: 3px;
+}
+.cartCover {
+  font-size: 12px;
+  gap: 6px;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+.courierGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.courierGrid legend {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.serviceChoice {
+  padding: 12px;
+  min-height: 66px;
+  font-weight: 550;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.courierMark,
+.bankDetails img {
+  width: 65px;
+  height: 37px;
+  background: white;
+  border-radius: 6px;
+  object-fit: contain;
+  padding: 3px;
+}
+.bankDetails {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bankDetails b,
+.bankDetails strong {
+  display: block;
+}
+.bankDetails b {
+  font-size: 17px;
+  letter-spacing: 0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.bankSettings summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.bankSettings > .between {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.bankSettings form {
+  margin-top: 20px;
+}
+.reviewBill {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+}
+.reviewBill button {
+  justify-self: start;
+}
+.reviewBill .between {
+  border-top: 1px solid var(--line);
+  gap: 8px;
+  padding-top: 10px;
+  flex-wrap: wrap;
+}
+.deposit {
+  border-left: 4px solid var(--orange);
+}
+#bill textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 10px;
+  resize: vertical;
+  font: inherit;
+}
+.dismissPanel,
+.menuCats > .between button,
+.feedDrop > .between button[aria-label],
+.filterOpen button[aria-label="Close filters"] {
+  border-radius: 50%;
+  width: 36px;
+  min-height: 36px;
+  justify-content: center;
+  align-items: center;
+}
+@media (max-width: 980px) {
+  .top .wordmark {
+    width: 102px;
+  }
+  .top .icons > .themeSwitch {
+    position: static;
+    display: inline-grid;
+    place-items: center;
+  }
+  .top .icons {
+    gap: 3px;
+  }
+  .top .logo {
+    left: 45%;
+  }
+  .top nav.shown {
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 24px 48px #1010181c;
+    padding: 18px 24px;
+  }
+  .top nav.shown .dismissPanel {
+    margin-left: auto;
+  }
+  .catalog aside.filterOpen {
+    border-radius: 0 20px 20px 0;
+    padding: 20px;
+    box-shadow: 0 0 0 100vmax #10101459;
+  }
+}
+@media (max-width: 620px) {
+  .top .logo {
+    left: 40%;
+  }
+  .top .wordmark {
+    width: clamp(82px, 24vw, 104px);
+  }
+  .top .icons {
+    gap: 0;
+  }
+  .top .icons > .themeSwitch {
+    position: static !important;
+  }
+  .top .icons > :is(button, a) {
+    width: clamp(34px, 10vw, 42px);
+    min-height: 42px;
+  }
+  .sort {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .sort select {
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
+    height: 41px;
+    font-size: 12px;
+  }
+  .sort > span {
+    display: block !important;
+    text-align: right;
+    margin: 0;
+    font-size: 12px;
+  }
+  .priceStock {
+    align-items: start;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 44px;
+  }
+  .orderSummary {
+    grid-template-columns: auto 1fr auto;
+    gap: 4px 9px;
+    font-size: 12px;
+    padding: 15px;
+  }
+  .orderSummary time {
+    grid-row: 2;
+    grid-column: 2;
+    font-size: 11px;
+  }
+  .orderSummary svg {
+    width: 18px;
+  }
+  .orderBody {
+    padding: 12px;
+  }
+  .coverage,
+  .serviceChoice {
+    padding: 12px;
+    font-size: 13px;
+  }
+  .cartCover {
+    align-items: start;
+    font-size: 11px;
+  }
+}
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  [data-theme="dark"] body {
+    --surface: #1a1b1f;
+    --ink: #faf9f7;
+    --pale: #35261f;
+    --muted: #bdbbb8;
+    --line: #353539;
+    --deep: #ff9b64;
+  }
+  [data-theme="dark"] .hero {
+    background: linear-gradient(
+      115deg,
+      #111113,
+      #211811 72%,
+      #38180b
+    ) !important;
+  }
+  [data-theme="dark"] .hero .art {
+    background: url(/overview.webp) 39% 50% / cover no-repeat;
+    mask-image: linear-gradient(90deg, transparent, #000 25%);
+    filter: saturate(0.86);
+  }
+  [data-theme="dark"] .lights {
+    background: radial-gradient(circle at 44% 62%, #d16c1926, transparent 45%);
+  }
+  [data-theme="dark"] .hero .copy :is(h1, .benefits, small),
+  [data-theme="dark"] .banner :is(h1, p) {
+    color: #faf5f1 !important;
+  }
+  [data-theme="dark"] .hero .copy p {
+    color: #d5cecc !important;
+  }
+  [data-theme="dark"] .banner {
+    background:
+      linear-gradient(92deg, #171619 10%, #191514e6 42%, transparent),
+      url(/overview.webp) right center/65% auto no-repeat !important;
+  }
+  [data-theme="dark"] .categories a,
+  [data-theme="dark"] .picture,
+  [data-theme="dark"] .gallery button,
+  [data-theme="dark"] .cartline img,
+  [data-theme="dark"] .bagRow img {
+    background: linear-gradient(138deg, #e9e6e3, #c8c8ce) !important;
+    color: #181819;
+  }
+  [data-theme="dark"] .shopTile,
+  [data-theme="dark"] .peek,
+  [data-theme="dark"] .shopTile a,
+  [data-theme="dark"] .shopTile a strong,
+  [data-theme="dark"] .orderSummary,
+  [data-theme="dark"] .orderSummary[aria-expanded="true"] {
+    color: #fff !important;
+    background-color: var(--surface);
+  }
+  [data-theme="dark"] .shopTile a p {
+    color: var(--muted);
+  }
+  [data-theme="dark"] .available {
+    color: #83d5b6;
+  }
+  [data-theme="dark"] .unavailable {
+    color: #ffac9e;
+  }
+  [data-theme="dark"] .shopTile .add {
+    background: #37281f;
+    color: #ffb082;
+  }
+  [data-theme="dark"] .shopTile .add:disabled {
+    background: #343438;
+    color: #bfbfc7;
+  }
+  [data-theme="dark"] .orderSummary:hover,
+  [data-theme="dark"] .orderSummary[aria-expanded="true"] {
+    background: var(--pale);
+  }
+  [data-theme="dark"] .loader {
+    background: #101114;
+  }
+  [data-theme="dark"] .loader img {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: screen;
+  }
+  [data-theme="dark"] select option {
+    background: #222327;
+    color: white;
+  }
+  @media (max-width: 620px) {
+    [data-theme="dark"] .hero .art {
+      mask-image:
+        linear-gradient(90deg, transparent 21%, #000 56%),
+        linear-gradient(transparent, #000 26%);
+      mask-composite: intersect;
+    }
+  }
+}
+
+.invoice .receipt,
+.invoice .shipLabel {
+  background: white !important;
+  color: #16171a !important;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 8px 36px #1518210d;
+  print-color-adjust: exact;
+}
+.invoice .receipt :is(h2, p, span, b, small, a),
+.invoice .shipLabel :is(h2, p, span, b, small) {
+  color: inherit !important;
+}
+.billTitle {
+  padding-bottom: 9px;
+  border-bottom: 2px solid #1a1b20;
+  margin-bottom: 7px;
+  gap: 6px;
+  font-size: 0.89em;
+}
+.billTitle .wordmark {
+  width: 95px;
+}
+.billTitle strong {
+  letter-spacing: 0.13em;
+  margin-left: auto;
+  font-size: 1.16em;
+}
+.billTitle h2 {
+  font-size: 1.2em;
+}
+.invoice .paperCodes {
+  margin: 8px 0;
+  flex-wrap: nowrap;
+}
+.invoice .paperCodes img:first-child {
+  width: 65%;
+  object-position: left;
+  height: 50px;
+}
+.invoice .paperCodes img:last-child {
+  height: 60px;
+  width: 60px;
+}
+.refCode {
+  display: block;
+  font-size: 1.07em;
+}
+.invoice .itemHead {
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+  background: #f1f2f3;
+  font-weight: 700;
+  padding-inline: 4px;
+}
+.invoice .receipt .line {
+  display: flex;
+  align-items: start;
+  flex-wrap: nowrap;
+  gap: 8px;
+  border-bottom: 1px solid #ddd;
+  break-inside: avoid;
+}
+.invoice .receipt .line span:last-child {
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.billFoot {
+  margin-top: auto;
+  border-top: 1.5px solid #111;
+  padding-top: 6px;
+}
+.billFoot .between {
+  line-height: 1.55;
+}
+.amountDue {
+  font-size: 1.16em;
+  font-weight: 750;
+  border-block: 1.5px solid #16171a;
+  margin-block: 5px;
+  padding-block: 3px;
+}
+.billFoot p {
+  font-size: 0.87em;
+}
+.invoice .thermal {
+  font-size: 11px;
+  padding: 12px;
+  border-radius: 0;
+  gap: 8px;
+}
+.thermal .billTitle .wordmark {
+  width: 65px;
+}
+.thermal .line {
+  border-bottom-style: dashed !important;
+}
+.invoice .sticker.shipLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 92mm;
+  border: 1.6px solid #16171a !important;
+  padding: 0 !important;
+  border-radius: 6px;
+  font-size: 13px;
+  overflow: hidden;
+}
+.shipLabel > * {
+  padding: 12px 14px;
+  border-bottom: 1px solid #1b1b1b;
+}
+.shipLabel .shipHead,
+.shipHead > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.shipHead strong {
+  border: 2px solid;
+  padding: 4px 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+.invoice .shipHead .courierMark {
+  width: 65px;
+  height: 30px;
+  padding: 0;
+}
+.trackingLabel {
+  text-align: center;
+}
+.invoice .trackingLabel img {
+  width: 100%;
+  max-width: 100%;
+  height: 56px;
+  object-fit: fill;
+  display: block;
+}
+.trackingLabel b {
+  display: block;
+  margin-top: 5px;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+}
+.shipLabel small,
+.shipLabel section b {
+  display: block;
+}
+.shipLabel section small {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+.shipLabel p {
+  margin: 4px 0;
+}
+.shipLabel .destination {
+  flex: 1;
+  font-size: 15px;
+}
+.shipLabel h2 {
+  margin-top: 6px;
+  font-size: 20px;
+}
+.shipLabel .originLabel {
+  font-size: 12px;
+}
+.shipLabel .collect {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  border-top: 2px solid;
+  padding: 10px;
+}
+.shipLabel > small {
+  text-align: center;
+  letter-spacing: 0.04em;
+  border: 0;
+}
+@media print {
+  html,
+  body {
+    background: white !important;
+    color: #111 !important;
+    color-scheme: light;
+  }
+  .invoice .receipt,
+  .invoice .shipLabel {
+    box-shadow: none !important;
+    animation: none !important;
+    max-width: 100%;
+    margin: 0 !important;
+    border-radius: 0;
+  }
+  .invoice .receipt {
+    gap: 1mm;
+    padding: 1mm !important;
+    font-size: 8.6pt;
+    line-height: 1.25;
+    break-inside: avoid;
+  }
+  .invoice .receipt .line {
+    padding-block: 1mm;
+  }
+  .invoice .billTitle {
+    padding-bottom: 1mm;
+    margin-bottom: 1mm;
+  }
+  .invoice .paperCodes {
+    margin: 1mm 0;
+  }
+  .invoice .paperCodes img:first-child {
+    height: 10mm;
+  }
+  .invoice .paperCodes img:last-child {
+    width: 15mm;
+    height: 15mm;
+  }
+  .receipt .signatures {
+    margin: 3mm 0 0;
+  }
+  .receipt .billFoot .between {
+    line-height: 1.31;
+  }
+  .invoice .receipt p {
+    margin: 1mm 0;
+  }
+  .invoice .thermal {
+    height: auto;
+    width: 71mm;
+    font-size: 8pt;
+    padding: 0 !important;
+  }
+  .thermal .billFoot {
+    margin-top: 2mm;
+  }
+  .invoice .shipLabel {
+    height: 141mm;
+    width: 91mm;
+    break-inside: avoid;
+  }
+  .invoice .shipLabel > * {
+    padding: 2mm 3mm;
+  }
+  .invoice .shipLabel .trackingLabel img {
+    height: 16mm;
+  }
+}
+
+.filterClose {
+  display: none;
+}
+.filterOpen .filterClose {
+  display: flex;
+}
+
+[data-theme="dark"] .hero .art:after {
+  display: none !important;
+}
+[data-theme="dark"] .hero .art {
+  mask-composite: add;
+}
+[data-theme="dark"] .top nav a.active,
+[data-theme="dark"] .bottomNav .active {
+  background: transparent !important;
+  color: #ff9959 !important;
+}
+[data-theme="dark"] .shopTile .priceStock b {
+  color: #fafafa;
+}
+[data-theme="dark"] .shopTile > a > *:not(.picture) {
+  margin-inline: 10px;
+}
+[data-theme="dark"] .shopTile > .row {
+  margin-inline: 9px;
+}
+@media (max-width: 620px) {
+  [data-theme="dark"] .hero .art {
+    mask-composite: intersect;
+  }
+}
+@media (max-width: 980px) {
+  .portal:has(.workspaceTools) {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .workspaceTools,
+  .workspaceTools > button,
+  .workspaceDrawer .between {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .workspaceTools {
+    justify-content: space-between;
+  }
+  .workspaceTools .wordmark {
+    width: 92px;
+  }
+  .workspaceTools > button {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 44px;
+  }
+  .workspaceTools > button svg:first-child {
+    color: var(--orange);
+  }
+  .workspaceDrawer {
+    margin: 0;
+    width: min(355px, 91vw);
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    border: none;
+    border-radius: 0 21px 21px 0;
+    color: inherit;
+    background: var(--surface);
+  }
+  .workspaceDrawer::backdrop {
+    background: #09091175;
+    backdrop-filter: blur(3px);
+  }
+  .workspaceDrawer[open] {
+    animation: slideWorkspace 0.25s var(--spring);
+  }
+  .portal .workspaceDrawer .side {
+    position: static;
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: stretch;
+    gap: 3px;
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    padding: 18px;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    white-space: normal;
+  }
+  .workspaceDrawer .side > .between {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 10px;
+  }
+  .workspaceDrawer .side a,
+  .workspaceDrawer .side button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    min-height: 43px;
+  }
+  .workspaceDrawer .side a.current {
+    background: var(--pale);
+    color: var(--deep);
+  }
+  .workspaceDrawer .side > .row {
+    display: flex;
+    padding: 12px;
+  }
+  body:has(.workspaceDrawer[open]) {
+    overflow: hidden;
+  }
+  @keyframes slideWorkspace {
+    from {
+      transform: translateX(-100%);
+      opacity: 0.75;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspaceDrawer[open] {
+    animation: none;
+  }
+}
+
+@media screen {
+  .skip:not(:focus) {
+    position: fixed;
+    transform: translateY(-200vh);
+  }
+  .serviceChoice input[type="radio"] {
+    min-height: 0 !important;
+    min-width: 0;
+    height: 16px !important;
+    width: 16px !important;
+    outline: 0;
+  }
+  .serviceChoice:focus-within:not(:has(:focus-visible)) {
+    outline: none;
+  }
+  .serviceChoice .courierMark[src="/prompt.webp"] {
+    object-fit: cover;
+  }
+  .deposit .bankDetails img {
+    height: 40px;
+    width: 64px;
+  }
+  .invoice .deposit {
+    margin-bottom: 18px;
+  }
+  .sticker .courierMark[src="/prompt.webp"] {
+    object-fit: cover;
+  }
+  .catalog aside.filterOpen {
+    border-radius: 18px 0 0 18px;
+  }
+  .orderSummary {
+    background: transparent;
+  }
+  .shopTile .availability {
+    font-size: 12px;
+  }
+  @media (max-width: 620px) {
+    .courierGrid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .courierGrid .serviceChoice {
+      position: relative;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      gap: 5px;
+      padding: 12px 4px;
+      min-height: 85px;
+    }
+    .courierGrid .serviceChoice input {
+      position: absolute;
+      top: 8px;
+      left: 7px;
+      margin: 0;
+    }
+    .courierGrid .courierMark {
+      width: 60px;
+      height: 32px;
+    }
+    .shopTile .availability {
+      font-size: 11px;
+    }
+    .serviceChoice .bankDetails {
+      flex-wrap: wrap;
+    }
+  }
+}
+
+.directory summary,
+.assetPicker,
+.optIn {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.directory summary {
+  list-style: none;
+  padding: 14px 4px;
+  cursor: pointer;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.directory summary b {
+  flex: 1;
+}
+.directory summary img,
+.assetPicker img {
+  width: 84px;
+  height: 44px;
+  object-fit: contain;
+  background: white;
+  padding: 4px;
+  border-radius: 8px;
+}
+.directory summary span {
+  font-size: 22px;
+  transition: transform 0.2s;
+}
+.directory details[open] summary span {
+  transform: rotate(45deg);
+}
+.directory details:first-of-type summary,
+.trackParcel,
+.directory summary:hover {
+  color: var(--orange);
+}
+.directory .between {
+  flex-wrap: wrap;
+}
+.directory input[type="search"] {
+  width: min(240px, 100%);
+}
+.directory form {
+  padding: 12px 0 24px;
+}
+.directory details:first-of-type {
+  margin-top: 24px;
+}
+.assetPicker {
+  flex-wrap: wrap;
+  font-size: 13px;
+  padding: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+.assetPicker label {
+  max-width: 100%;
+  min-width: 0;
+}
+.assetPicker input {
+  max-width: 100%;
+  padding: 6px;
+}
+.assetPicker img.roundPhoto,
+.avatar img {
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 0;
+  aspect-ratio: 1;
+}
+.assetPicker img.roundPhoto {
+  width: 60px;
+  height: 60px;
+}
+.photoLink {
+  position: relative;
+}
+.photoLink svg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: var(--orange);
+  color: white;
+  border-radius: 50%;
+  padding: 4px;
+}
+.optIn {
+  font-size: 14px;
+  cursor: pointer;
+  padding: 8px 0;
+}
+.optIn input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--orange);
+}
+.serviceChoice span {
+  overflow-wrap: anywhere;
+}
+.serviceChoice span small {
+  display: block;
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+@media (max-width: 520px) {
+  .directory summary {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .directory summary img {
+    width: 48px;
+  }
+  .courierGrid .serviceChoice {
+    text-align: center;
+  }
+}
+
+body .wordmark img,
+body[data-theme] .wordmark img,
+html[data-theme] body .logo .wordmark img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  filter: none;
+  background: none;
+}
+body .wordmark .xDark,
+body .loader .xDark {
+  display: none;
+}
+[data-theme="dark"] :is(.logo, .loader) .xDark {
+  display: block;
+}
+[data-theme="dark"] :is(.logo, .loader) .xLight {
+  display: none;
+}
+@media print {
+  .invoice .wordmark .xLight {
+    display: block !important;
+  }
+  .invoice .wordmark .xDark {
+    display: none !important;
+  }
+}

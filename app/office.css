@@ -1,0 +1,916 @@
+@media screen {
+  .operations:has(.office) {
+    --paper: #fff;
+    --surface: #fff;
+    --ink: #1d232e;
+    --muted: #657082;
+    --line: #e5e8ee;
+    --wash: #f6f7fa;
+    --soft: #fff0e7;
+    --hot: #ba4106;
+    --shadow: 0 3px 12px #24365305;
+    font:
+      14px/1.45 "Inter Variable",
+      sans-serif;
+    background: var(--wash);
+    color: var(--ink);
+    min-height: 100dvh;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+  }
+  html[data-theme="dark"] .operations:has(.office) {
+    --paper: #1c1f26;
+    --wash: #111318;
+    --ink: #f5f6fa;
+    --muted: #b9c2d3;
+    --line: #343943;
+    --soft: #3b281f;
+    --hot: #ffa773;
+  }
+  .operations .portal.office {
+    --rail: 240px;
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    max-width: none;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    gap: 0;
+    align-items: start;
+  }
+  .office :is(.panel, .officeDialog) {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    min-width: 0;
+  }
+  .office .panel {
+    padding: 21px;
+  }
+  .office :is(h1, h2, h3, h4) {
+    color: inherit;
+    font-family: inherit;
+    letter-spacing: -0.035em;
+    line-height: 1.24;
+    margin: 0;
+  }
+  .office .panel h3 {
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+  .office .officeMain {
+    display: block !important;
+    margin: 0;
+    min-width: 0;
+  }
+  .office .officeContent {
+    max-width: 1570px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 26px clamp(18px, 2.3vw, 42px) 60px;
+    gap: 21px;
+  }
+  .office .officeHeading,
+  .officeRow,
+  .officeBar,
+  .office .officeBar > :is(button, a, span),
+  .office .panel.boardQueue > div,
+  .office .stockWatch > div,
+  .office .board .panel > a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .office .officeHeading,
+  .officeRow {
+    justify-content: space-between;
+  }
+  .office .officeHeading h1 {
+    font-size: clamp(23px, 2.1vw, 32px);
+    font-weight: 680;
+    letter-spacing: -0.043em;
+  }
+  .office .officeBar {
+    padding: 0 clamp(16px, 2.3vw, 42px);
+    background: var(--paper);
+    height: 69px;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 18;
+    gap: 10px;
+  }
+  .office .officeBar svg,
+  .office nav svg,
+  .office .officeDialog svg,
+  .officeUser svg,
+  .board svg {
+    height: 18px;
+    width: 18px;
+    stroke-width: 1.8;
+    flex: none;
+  }
+  .office .officeBar > :is(button, a) {
+    background: transparent;
+    border: 0;
+    justify-content: center;
+    height: 38px;
+    width: 38px;
+    border-radius: 10px;
+    color: var(--ink);
+    padding: 0;
+    gap: 8px;
+  }
+  .office .officeBar > :is(button, a):hover {
+    background: var(--wash);
+  }
+  .office .officeBar .officeDate {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--muted);
+    gap: 7px;
+  }
+  .office .officeBar .officeSearch {
+    width: min(28vw, 360px);
+    border: 1px solid var(--line);
+    background: var(--wash);
+    justify-content: flex-start;
+    padding: 0 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .office kbd {
+    font: 500 11px "Inter Variable";
+    padding: 3px 6px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    margin-left: auto;
+  }
+  .office .officeBar .officeSwitch {
+    width: auto;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .office .officeBar .officeSwitch:hover {
+    background: var(--hot);
+  }
+  .office .officeDialog {
+    margin: 12vh auto;
+    width: min(90vw, 510px);
+    max-height: 70dvh;
+    padding: 0;
+    box-shadow: 0 20px 90px #151a2833;
+  }
+  .officeDialog::backdrop {
+    background: #11182666;
+    backdrop-filter: blur(4px);
+  }
+  .officeDialog > div {
+    padding: 12px;
+  }
+  .officeDialog input {
+    flex: 1;
+    min-width: 0;
+  }
+  .officeDialog a,
+  .office .side nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 500;
+    min-height: 41px;
+    line-height: 1.25;
+    color: var(--ink);
+    white-space: normal;
+  }
+  .officeDialog a svg:last-child {
+    margin-left: auto;
+  }
+  .officeDialog a:hover,
+  .office .side nav a:hover {
+    background: var(--wash);
+  }
+  .office .side.panel {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    gap: 0;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    border: 0;
+    border-right: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    align-self: start;
+  }
+  .office .officeBrand {
+    min-height: 69px;
+    display: flex;
+    align-items: center;
+    padding-inline: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .office .officeBrand .logo {
+    padding: 0;
+    display: flex;
+  }
+  .office .officeBrand .wordmark {
+    width: 118px;
+  }
+  .office .side nav {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    flex: 1;
+    padding: 4px 13px 24px;
+  }
+  .office .side nav h4 {
+    font-size: 12px;
+    letter-spacing: 0;
+    font-weight: 550;
+    color: var(--muted);
+    margin: 21px 12px 7px;
+  }
+  .office .side nav a svg {
+    color: var(--muted);
+  }
+  .office .side nav a[aria-current] {
+    background: var(--soft);
+    color: var(--hot);
+    font-weight: 650;
+  }
+  .office .side nav a[aria-current] svg {
+    color: var(--hot);
+  }
+  .office .officeUser {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-top: 1px solid var(--line);
+    padding: 15px 13px;
+  }
+  .officeUser > span {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 35px;
+    height: 35px;
+    font-weight: 700;
+    border-radius: 50%;
+    background: var(--soft);
+    color: var(--hot);
+  }
+  .officeUser > div {
+    display: grid;
+    font-size: 13px;
+    min-width: 0;
+  }
+  .officeUser :is(b, small) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .officeUser small {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .office .side .officeUser button {
+    font-size: 0;
+    gap: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px;
+    min-width: 32px;
+    margin-left: auto;
+    color: var(--muted);
+  }
+  .office .officeUser button:hover {
+    color: var(--hot);
+  }
+  .office
+    .officeContent
+    :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    background-color: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    min-height: 41px;
+    max-width: 100%;
+    padding: 9px 12px;
+    font: inherit;
+  }
+  .office .officeContent :is(input, select, textarea):focus {
+    outline: 2px solid var(--orange);
+    outline-offset: 1px;
+  }
+  .office :is(.solid, .outline) {
+    min-height: 40px;
+    font-weight: 600;
+    border-radius: 10px;
+    font-size: 13px;
+    padding: 10px 16px;
+  }
+  .office .fields {
+    gap: 16px;
+  }
+  .office .fields .field {
+    font-size: 13px;
+    min-width: 0;
+  }
+  .office .tableWrap {
+    max-width: 100%;
+    overflow: auto;
+  }
+  .office :is(.board, .teamSpace) {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .boardTools label,
+  .office .segments {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 4px;
+  }
+  .office .segments button {
+    min-height: 32px;
+    padding: 6px 14px;
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 13px;
+    border-radius: 8px;
+  }
+  .office .segments [aria-pressed="true"] {
+    background: var(--soft);
+    color: var(--hot);
+  }
+  .boardTools label {
+    padding-left: 12px;
+  }
+  .office .officeContent .boardTools select {
+    min-height: 32px;
+    border: 0;
+    padding: 4px;
+    font-size: 13px;
+  }
+  .office .metrics,
+  .boardGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .office .metrics {
+    padding: 20px 0;
+    gap: 0;
+    grid-template-columns: 1.35fr 1fr 1fr 1fr;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .metrics > div {
+    padding-inline: clamp(14px, 1.6vw, 26px);
+    border-left: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .metrics > div:first-child {
+    border: 0;
+  }
+  .metrics svg {
+    color: var(--hot);
+    background: var(--soft);
+    border-radius: 9px;
+    padding: 7px;
+    width: 32px;
+    height: 32px;
+  }
+  .metrics > div:nth-child(2) svg {
+    color: #245fa1;
+    background: #e6f2ff;
+  }
+  .metrics > div:nth-child(3) svg {
+    color: #916115;
+    background: #fff2d9;
+  }
+  .metrics > div:nth-child(4) svg {
+    color: #6551a2;
+    background: #ede9ff;
+  }
+  .metrics strong {
+    font-size: clamp(20px, 1.8vw, 30px);
+    color: var(--ink);
+    letter-spacing: -0.04em;
+    grid-column: 1/-1;
+    overflow-wrap: anywhere;
+  }
+  .office .boardGrid {
+    grid-template-columns: minmax(0, 1.75fr) minmax(290px, 1fr);
+    gap: 18px;
+  }
+  .board .panel p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 5px 0 14px;
+  }
+  .office .board .panel > a {
+    font-size: 13px;
+    color: var(--hot);
+    font-weight: 600;
+    margin-top: 14px;
+  }
+  .office .boardQueue > div,
+  .stockWatch > div {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .boardQueue svg {
+    color: var(--muted);
+  }
+  .boardQueue b,
+  .stockWatch b {
+    margin-left: auto;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .boardQueue b {
+    background: var(--wash);
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .stockWatch img {
+    width: 36px;
+    height: 36px;
+    border-radius: 7px;
+    object-fit: contain;
+    background: #fff;
+  }
+  .stockWatch small {
+    display: block;
+    color: var(--muted);
+  }
+  .office .stockWatch > div {
+    padding-block: 10px;
+  }
+  .chartFrame {
+    margin: 34px 8px 40px 42px;
+    position: relative;
+    height: 174px;
+  }
+  .axisLine {
+    position: absolute;
+    width: 100%;
+    border-top: 1px dashed var(--line);
+  }
+  .axisLine span {
+    position: absolute;
+    right: calc(100% + 10px);
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .barGroup {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: space-around;
+  }
+  .barGroup > div {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: relative;
+  }
+  .barGroup i {
+    background: var(--orange);
+    width: 62%;
+    max-width: 46px;
+    border-radius: 5px 5px 0 0;
+    transition: height 0.25s;
+  }
+  .barGroup > div:hover i {
+    background: var(--hot);
+  }
+  .barGroup small {
+    position: absolute;
+    top: calc(100% + 8px);
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .graphEmpty {
+    position: absolute;
+    inset: 35% 0;
+    text-align: center;
+    background: var(--paper);
+    padding: 12px;
+    color: var(--muted);
+  }
+  .channelTotals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px 24px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .channelTotals b {
+    color: var(--ink);
+    margin-left: 6px;
+  }
+  .latestOrder {
+    display: grid;
+    grid-template-columns: 1.45fr 0.55fr 1.25fr 1fr;
+    align-items: center;
+    font-size: 13px;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+    padding: 15px 0;
+    overflow-wrap: anywhere;
+  }
+  .latestOrder strong {
+    text-align: right;
+  }
+  .latestOrder mark,
+  .teamSpace mark {
+    background: var(--soft);
+    color: var(--hot);
+    width: fit-content;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+  .latestOrder:first-of-type {
+    margin-top: 17px;
+  }
+  .latestOrder a:hover {
+    text-decoration: underline;
+  }
+  .boardBlank {
+    text-align: center;
+    padding: 36px 0;
+    color: var(--muted);
+  }
+  .boardBlank svg {
+    margin: 0 auto 10px;
+  }
+  .teamSpace .panel {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .teamSpace summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 12px 0;
+    overflow-wrap: anywhere;
+  }
+  .teamSpace .newRole > summary {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    gap: 8px;
+    color: var(--hot);
+  }
+  .teamSpace form {
+    padding: 16px 0;
+  }
+  .teamSpace .grantGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .grantGrid fieldset {
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 14px;
+    min-width: 0;
+  }
+  .grantGrid legend {
+    font-weight: 650;
+    padding-inline: 6px;
+  }
+  .office .grantGrid label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    cursor: pointer;
+    font-weight: 450;
+    font-size: 13px;
+  }
+  .roleSummary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .roleSummary span,
+  .slipPanel {
+    background: var(--wash);
+    padding: 10px;
+    border-radius: 10px;
+  }
+  .slipPanel {
+    display: grid;
+    gap: 7px;
+  }
+  .slipPanel summary,
+  .slipPanel a {
+    cursor: pointer;
+    color: var(--hot);
+    font-weight: 650;
+  }
+  .slipPanel p {
+    margin: 9px 0;
+  }
+  @media (min-width: 981px) {
+    .operations .portal.office.mini {
+      --rail: 76px;
+    }
+    .office.mini
+      .side
+      :is(nav h4, nav a span, .officeUser > span, .officeUser > div) {
+      display: none;
+    }
+    .office.mini .side nav a,
+    .office.mini .officeUser {
+      justify-content: center;
+    }
+    .office.mini .side nav section {
+      margin: 12px 0;
+    }
+    .office.mini .officeBrand {
+      padding: 6px;
+    }
+    .office.mini .officeBrand .wordmark {
+      width: 62px;
+    }
+  }
+  @media (max-width: 1120px) {
+    .operations .portal.office {
+      --rail: 208px;
+    }
+    .office .boardGrid {
+      grid-template-columns: 1fr;
+    }
+    .office .officeBar .officeDate {
+      display: none;
+    }
+    .office .officeBar .officeSwitch {
+      margin-left: auto;
+    }
+  }
+  @media (max-width: 980px) {
+    .operations .portal.office {
+      display: block;
+    }
+    .office .workspaceTools {
+      background: var(--paper);
+      padding: 12px 16px;
+      margin: 0;
+    }
+    .office .officeBar .officeCollapse,
+    .office .officeBrand {
+      display: none;
+    }
+    .office .officeBar {
+      height: 56px;
+    }
+    .office .officeBar .officeSearch {
+      margin-right: auto;
+      width: auto;
+    }
+    .office .workspaceDrawer .side {
+      padding-top: 8px;
+    }
+    .office .workspaceDrawer .side > .between {
+      padding: 10px 16px;
+    }
+  }
+  @media (max-width: 740px) {
+    .office .metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 0;
+    }
+    .metrics > div:nth-child(3) {
+      border-left: none;
+    }
+    .office .boardGrid,
+    .teamSpace .grantGrid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .office .officeBar .officeSearch :is(kbd, span) {
+      display: none;
+    }
+    .office .officeBar .officeSearch {
+      border: 0;
+      background: none;
+      min-width: 30px;
+      padding: 4px;
+    }
+    .office .officeBar {
+      gap: 3px;
+      padding-inline: 12px;
+    }
+    .office .officeContent {
+      padding: 16px 12px 48px;
+      gap: 16px;
+    }
+    .office .officeHeading {
+      flex-wrap: wrap;
+    }
+    .office .officeHeading h1 {
+      font-size: 22px;
+    }
+    .office .panel {
+      padding: 15px;
+    }
+    .office .boardTools {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .office .segments button {
+      padding: 5px 8px;
+      font-size: 12px;
+    }
+    .office .metrics > div {
+      padding-inline: 10px;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .office .latestOrder {
+      grid-template-columns: 1fr 1fr;
+      font-size: 12px;
+    }
+    .latestOrder > span {
+      text-align: right;
+    }
+    .office .boardTools label {
+      padding: 2px;
+    }
+    .office .boardTools label svg {
+      display: none;
+    }
+    .office .barGroup small {
+      font-size: 9px;
+    }
+    .chartFrame {
+      margin-left: 34px;
+    }
+    .office .officeBar .officeSwitch {
+      font-size: 12px;
+      padding: 0 9px;
+    }
+  }
+}
+
+@media screen {
+  .office .side nav {
+    display: block !important;
+    min-height: 0;
+    width: 100%;
+    overflow-x: hidden;
+  }
+  .office .side nav section {
+    display: block;
+    width: 100%;
+    padding: 0;
+  }
+  .office .side nav a {
+    justify-content: flex-start;
+    width: 100%;
+    text-align: left;
+  }
+  .office .side nav a span {
+    white-space: nowrap;
+  }
+  .office .officeBrand .logo {
+    height: auto;
+    min-height: 0;
+    align-items: center;
+    margin: 0;
+  }
+  .office .officeUser > div {
+    flex: 1;
+  }
+  .office .officeUser button {
+    overflow: hidden;
+  }
+  .office .axisLine span {
+    white-space: nowrap;
+  }
+  .office .officeDialog input {
+    padding: 9px 12px;
+  }
+  .office .officeBar button:focus-visible,
+  .office .side nav a:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: -2px;
+  }
+  .office .boardGrid .panel > a {
+    justify-content: flex-start;
+  }
+  @media (max-width: 980px) {
+    .office .workspaceDrawer .side.panel {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+    }
+    .office .workspaceDrawer .side .between {
+      flex: none;
+    }
+  }
+}
+@media screen {
+  .operations .office .workspaceTools,
+  .operations .office .officeMain {
+    width: 100%;
+    min-width: 0;
+  }
+  .office .side nav a[aria-current] span {
+    color: var(--hot);
+  }
+  .office .barGroup i {
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: #ffbf94;
+  }
+  .office .barGroup i em {
+    display: block;
+    width: 100%;
+    background: var(--orange);
+  }
+  .office .barGroup > div > span {
+    display: none;
+    position: absolute;
+    bottom: 35%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    pointer-events: none;
+    white-space: nowrap;
+    font-size: 12px;
+    line-height: 1.65;
+    padding: 9px 12px;
+    color: var(--paper);
+    background: var(--ink);
+    border-radius: 9px;
+  }
+  .office .barGroup > div:is(:hover, :focus) > span {
+    display: block;
+  }
+  .office .barGroup > .barStart > span {
+    left: 0;
+    transform: none;
+  }
+  .office .barGroup > .barEnd > span {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+  .office .chartLegend {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .office .chartLegend span::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: var(--orange);
+    margin-right: 5px;
+    border-radius: 2px;
+  }
+  .office .chartLegend span + span::before {
+    background: #ffbf94;
+  }
+}

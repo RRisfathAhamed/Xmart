@@ -1,0 +1,609 @@
+/* Print geometry belongs to the existing document styles. */
+@media print {
+  .invoice .waybill + .waybill {
+    break-before: page;
+    margin-top: 0 !important;
+  }
+}
+@media screen {
+  .pdfTools,
+  .dispatchBtns,
+  .dispatchTop,
+  .shipChoices label,
+  .dispatchBox h3,
+  .dispatchBtns a,
+  .fileAction button,
+  .officeTools,
+  .officeFlyout a,
+  .officeFlyout button,
+  .accountStrip > * {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pdfTools {
+    margin-bottom: 18px;
+  }
+  .pdfTools h2 {
+    margin-right: auto;
+  }
+  .pdfTools select {
+    width: auto;
+  }
+  .invoice .waybill + .waybill {
+    margin-top: 24px;
+  }
+  .fileAction {
+    display: inline-grid;
+    gap: 4px;
+  }
+  .fileAction small {
+    color: #c32f38;
+    max-width: 250px;
+  }
+  .dispatchBox {
+    border-radius: 16px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .dispatchTop {
+    justify-content: space-between;
+  }
+  .dispatchBox p {
+    margin: 6px 0;
+    color: var(--muted);
+  }
+  .dispatchBox details {
+    margin-top: 12px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  .dispatchBox summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .dispatchBox details > button {
+    color: var(--hot);
+    padding: 10px 0;
+  }
+  .shipChoices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 8px;
+    max-height: 300px;
+    overflow: auto;
+  }
+  .shipChoices label {
+    background: var(--wash);
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .office .shipChoices input {
+    width: 18px;
+    height: 18px;
+    min-height: 18px;
+    accent-color: var(--hot);
+  }
+  .adminConfirm {
+    margin: auto;
+    width: min(90vw, 410px);
+    padding: 26px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: var(--paper, #fff);
+    color: var(--ink, #18213b);
+  }
+  .adminConfirm::backdrop {
+    background: #0b142871;
+    backdrop-filter: blur(5px);
+  }
+  .adminConfirm h2 {
+    font-size: 19px;
+    line-height: 1.4;
+    margin: 0 0 24px;
+  }
+  .adminConfirm button {
+    margin-right: 10px;
+  }
+  .operations:has(.office:not(.pos)) {
+    --line: #e2e7f0;
+    --wash: #f5f7fb;
+    --shadow: 0 3px 10px #17255405;
+    --hot: #354bc7;
+    --soft: #edf1ff;
+    --ink: #182238;
+    --muted: #5c6980;
+  }
+  html[data-theme="dark"] .operations:has(.office:not(.pos)) {
+    --ink: #eff3ff;
+    --muted: #b8c4da;
+    --wash: #101522;
+    --line: #313b50;
+    --soft: #263354;
+    --hot: #afc1ff;
+    --paper: #192133;
+  }
+  .operations .portal.office {
+    transition: grid-template-columns 0.23s ease;
+  }
+  .office:not(.pos) .side.panel {
+    background: linear-gradient(166deg, #17243e, #10192c 62%);
+    color: white;
+    border: 0;
+    --muted: #9aabc7;
+    --ink: #fff;
+    --line: #ffffff1c;
+    --wash: #ffffff12;
+    --hot: #fff;
+    --soft: #4058ce;
+  }
+  .office:not(.pos) .side .wordmark .xDark {
+    display: block !important;
+  }
+  .office:not(.pos) .side .wordmark .xLight {
+    display: none !important;
+  }
+  .office:not(.pos) .side nav a:not([aria-current]) {
+    color: #d6deef;
+  }
+  .office:not(.pos) .side nav a[aria-current] {
+    background: #4059d7;
+    box-shadow: 0 3px 10px #060e2626;
+    color: white;
+  }
+  .office .side nav a {
+    transition:
+      background 0.16s,
+      color 0.16s;
+    margin: 2px 0;
+  }
+  .office .side nav h4 button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 10px;
+    letter-spacing: 0.105em;
+    color: inherit;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 4px 0;
+  }
+  .office .side nav h4 button svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.2s;
+  }
+  .office .side nav h4 button[aria-expanded="false"] svg {
+    transform: rotate(-90deg);
+  }
+  .office:not(.pos) .officeUser > span {
+    background: #354a78;
+    color: white;
+  }
+  .office .officeBar {
+    box-shadow: 0 3px 14px #23365403;
+  }
+  .officeTools {
+    position: relative;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .officeTools > button {
+    position: relative;
+    border-radius: 50%;
+    height: 36px;
+    width: 36px;
+    display: grid;
+    place-items: center;
+  }
+  .officeTools > button i {
+    position: absolute;
+    top: 5px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    background: #ff692b;
+    border: 1px solid var(--paper);
+    border-radius: 50%;
+  }
+  .officeTools > button:hover,
+  .officeFlyout a:hover,
+  .officeFlyout button:hover {
+    background: var(--wash);
+  }
+  .officeTools .adminAvatar,
+  .officeTools .adminAvatar:hover {
+    background: #243761;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .officeFlyout {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 13px);
+    z-index: 24;
+    width: min(300px, 90vw);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 0 16px 48px #14214c1f;
+    padding: 12px;
+    border-radius: 16px;
+    display: grid;
+    gap: 4px;
+    overflow-wrap: anywhere;
+  }
+  .officeFlyout a,
+  .officeFlyout button,
+  .officeFlyout > b,
+  .officeFlyout > small,
+  .officeFlyout > p {
+    padding: 8px 10px;
+    border-radius: 8px;
+    text-align: left;
+  }
+  .officeFlyout strong {
+    margin-left: auto;
+    color: var(--hot);
+  }
+  .officeFlyout > small {
+    color: var(--muted);
+    padding-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .office:not(.pos) .officeContent .solid,
+  .office:not(.pos) .officeBar .officeSwitch {
+    background: #354fce;
+    color: white;
+    border-color: #354fce;
+    box-shadow: 0 2px 5px #27388916;
+  }
+  .office:not(.pos) .officeContent .solid:hover,
+  .office:not(.pos) .officeBar .officeSwitch:hover {
+    background: #293fae;
+  }
+  .office:not(.pos) .officeContent .outline {
+    color: var(--hot);
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .office .board .metrics {
+    background: transparent;
+    padding: 0;
+    gap: 14px;
+    border: 0;
+  }
+  .office .board .metrics > div {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: clamp(12px, 1.35vw, 22px);
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    transition:
+      transform 0.2s,
+      border-color 0.2s;
+  }
+  .office .metrics > div:has(a):hover {
+    transform: translateY(-2px);
+    border-color: var(--hot);
+  }
+  .office .metrics strong {
+    font-size: clamp(18px, 1.55vw, 29px);
+  }
+  .metricDetail {
+    grid-column: 1/-1;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 450;
+  }
+  .accountStrip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .accountStrip > * {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .accountStrip svg {
+    color: var(--hot);
+  }
+  .accountStrip b {
+    margin-left: auto;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  .office .scroll {
+    max-width: 100%;
+    overflow: auto;
+  }
+  .office table {
+    width: 100%;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .office table th,
+  .office table td {
+    padding: 13px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  .office table th {
+    background: var(--wash);
+    color: var(--muted);
+    font-size: 12px;
+    position: sticky;
+    top: 0;
+  }
+  .office table tr:hover td {
+    background: var(--wash);
+  }
+  .office table mark,
+  .office .latestOrder mark {
+    border-radius: 18px;
+    padding: 4px 9px;
+    color: var(--hot);
+    background: var(--soft);
+    font-size: 12px;
+  }
+  .office .emptyReport {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--muted);
+  }
+  .office .panel:has(> .scroll) > .between {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .office .panel:has(> .scroll) select {
+    width: auto;
+    max-width: 100%;
+  }
+  .office :is(button, a, input, select, textarea):focus-visible {
+    outline: 3px solid #7794ff;
+    outline-offset: 2px;
+  }
+  .office .field [aria-invalid="true"] {
+    border-color: #c93544;
+  }
+  .office .field .error {
+    color: #ce3342;
+    position: static;
+  }
+  .office .field input::placeholder {
+    color: var(--muted);
+  }
+  @media (max-width: 1120px) {
+    .office .board .metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .officeTools {
+      margin-left: auto;
+    }
+    .office .officeBar .officeSwitch {
+      margin-left: 0;
+    }
+  }
+  @media (max-width: 980px) {
+    .office:not(.pos) .workspaceDrawer .side.panel {
+      background: #121e34;
+    }
+    .office .officeUser button {
+      color: inherit;
+    }
+    .officeFlyout {
+      position: fixed;
+      right: 10px;
+      top: 65px;
+    }
+  }
+  @media (max-width: 740px) {
+    .accountStrip {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .accountStrip > * {
+      padding: 9px 12px;
+    }
+    .office .board .metrics {
+      gap: 9px;
+    }
+    .office .board .metrics > div {
+      grid-template-columns: 26px 1fr;
+      gap: 6px;
+    }
+    .office .board .metrics svg {
+      width: 26px;
+      height: 26px;
+      padding: 5px;
+    }
+    .metricDetail {
+      font-size: 11px;
+    }
+    .office .officeBar > a[title="Staff & roles"] {
+      display: none;
+    }
+    .office .officeBar .officeSearch {
+      width: 36px;
+    }
+    .office .officeBar {
+      justify-content: space-between;
+    }
+    .office .metrics strong {
+      font-size: clamp(14px, 3.95vw, 22px);
+    }
+    .pdfTools h2 {
+      width: 100%;
+    }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .officeFlyout,
+  .adminConfirm[open],
+  .office .side nav section a,
+  .office .boardGrid > .panel {
+    animation: officeEnter 0.22s ease-out both;
+  }
+  @keyframes officeEnter {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+  .pdfSpin {
+    animation: pdfRotate 1s infinite linear;
+  }
+  @keyframes pdfRotate {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  html[data-intro] body:has(.hero) .loader {
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 60%, #fff0e5, transparent 55%), #fff;
+  }
+  html[data-intro] .openingMark {
+    position: relative;
+    isolation: isolate;
+  }
+  html[data-intro] .openingMark:before,
+  html[data-intro] .openingMark:after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 50% auto auto 50%;
+    width: clamp(270px, 39vw, 600px);
+    aspect-ratio: 1;
+    box-shadow:
+      inset 0 0 60px #ff7d2010,
+      0 0 55px #ff84330a;
+    border: 1px solid #ff783025;
+    border-radius: 43% 57% 61% 39%;
+    animation: openingWave 4.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+  html[data-intro] .openingMark:after {
+    animation-direction: reverse;
+    border-radius: 55% 45% 40% 60%;
+  }
+  @keyframes openingWave {
+    0% {
+      transform: translate(-50%, -50%) scale(0.56) rotate(0);
+      opacity: 0;
+    }
+    35%,
+    72% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1.4) rotate(135deg);
+      opacity: 0;
+    }
+  }
+  html[data-intro] .openingTrack {
+    height: 3px;
+    margin: 26px auto 0;
+  }
+}
+@media screen {
+  .operations .portal.office:not(.pos) .officeBrand .logo,
+  .operations .portal.office:not(.pos) .officeBrand .logo img {
+    padding: 0;
+    background: transparent !important;
+    filter: none;
+  }
+  .office:not(.pos) .officeMain {
+    background: var(--wash);
+  }
+  .office .boardActions,
+  .rowTools,
+  .detailPair,
+  .checkPending {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .office .boardActions {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .office .boardActions .workBar {
+    margin: 0;
+  }
+  .office .orderFilters {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr 1fr;
+    gap: 10px;
+  }
+  .office .orderFilters > * {
+    width: 100%;
+    min-width: 0;
+  }
+  .office .officeContent .checkPending input,
+  .office .officeContent table input[type="checkbox"] {
+    min-height: 16px;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+  }
+  .office .officeContent .rowTools button {
+    color: var(--muted);
+    padding: 6px;
+    border-radius: 8px;
+  }
+  .rowTools button:hover {
+    background: var(--soft);
+  }
+  .detailPair {
+    justify-content: space-between;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  .detailPair span {
+    text-align: right;
+  }
+  .recordDetail .outline {
+    margin-top: 16px;
+  }
+  .office .metrics > div .metricDetail {
+    grid-column: 1/-1;
+  }
+  @media (max-width: 1200px) {
+    .office .boardActions .boardTools {
+      flex: 1 0 100%;
+    }
+  }
+  @media (max-width: 910px) {
+    .office .orderFilters {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .office .orderFilters {
+      grid-template-columns: 1fr;
+    }
+    .office .boardActions .boardTools {
+      flex-wrap: wrap;
+    }
+    .office .officeFlyout {
+      top: 64px;
+    }
+  }
+}

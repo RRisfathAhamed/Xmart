@@ -1,0 +1,123 @@
+{
+  "id": "INV_W000123",
+  "date": "2026 DEC 28",
+  "channel": "ONLINE : WEB",
+  "customer": {
+    "code": "RT000001"
+  },
+  "info": {
+    "name": "R.RISFATH AHAMED",
+    "address": "NO.375/B, BANDARA POTHANA, PUBBOGAMA",
+    "postal": "50122",
+    "phone": "+94 76 91 401 78",
+    "delivery": "COURIER",
+    "courier": "DOMEX",
+    "payment": "BANK TRANSFER",
+    "discount": 1000,
+    "coupon": 120
+  },
+  "lines": [
+    {
+      "id": "001MS",
+      "name": "M02S LCD DISPLAY",
+      "qty": 1,
+      "unit": 1800
+    },
+    {
+      "id": "0120C",
+      "name": "20W FAST CHARGING ADAPTER WITH TYPE C TO C CABLE",
+      "qty": 1,
+      "unit": 1800
+    },
+    {
+      "id": "1213",
+      "name": "M02S LCD DISPLAY",
+      "qty": 1,
+      "unit": 1800
+    },
+    {
+      "id": "1219C",
+      "name": "M02S LCD DISPLAY",
+      "qty": 1,
+      "unit": 1800
+    },
+    {
+      "id": "0102",
+      "name": "M02S LCD DISPLAY",
+      "qty": 1,
+      "unit": 1800
+    },
+    {
+      "id": "1212D",
+      "name": "M02S LCD DISPLAY",
+      "qty": 1,
+      "unit": 1800
+    },
+    {
+      "id": "192D",
+      "name": "M02S LCD DISPLAY",
+      "qty": 1,
+      "unit": 1800
+    },
+    {
+      "id": "0129QS",
+      "name": "M02S LCD DISPLAY",
+      "qty": 1,
+      "unit": 1800
+    },
+    {
+      "id": "ASD",
+      "name": "M02S LCD DISPLAY",
+      "qty": 1,
+      "unit": 1800
+    },
+    {
+      "id": "DS21",
+      "name": "M02S LCD DISPLAY",
+      "qty": 1,
+      "unit": 1800
+    },
+    {
+      "id": "12DA",
+      "name": "M02S LCD DISPLAY",
+      "qty": 1,
+      "unit": 1800
+    },
+    {
+      "id": "WQWW",
+      "name": "M02S LCD DISPLAY",
+      "qty": 1,
+      "unit": 1800
+    },
+    {
+      "id": "122",
+      "name": "M02S LCD DISPLAY",
+      "qty": 1,
+      "unit": 1800
+    },
+    {
+      "id": "QWW",
+      "name": "M02S LCD DISPLAY",
+      "qty": 1,
+      "unit": 1800
+    },
+    {
+      "id": "21112",
+      "name": "M02S LCD DISPLAY",
+      "qty": 1,
+      "unit": 1800
+    },
+    {
+      "id": "2121",
+      "name": "M02S LCD DISPLAY",
+      "qty": 1,
+      "unit": 1800
+    },
+    {
+      "id": "2111",
+      "name": "M02S LCD DISPLAY",
+      "qty": 1,
+      "unit": 1800
+    }
+  ]
+}

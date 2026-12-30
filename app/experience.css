@@ -1,0 +1,254 @@
+.warrantyPage {
+  padding-block: 32px 84px;
+}
+.warrantyLookup.panel {
+  max-width: 760px;
+  margin: 32px auto;
+  padding: clamp(18px, 4vw, 40px);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #ff75130d, transparent 60%);
+  box-shadow: 0 12px 38px #35130008;
+}
+.careTitle,
+.coverageRow,
+.warrantyForm {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.careTitle > svg {
+  flex: none;
+  color: #f45a0a;
+  width: 46px;
+  height: 46px;
+  padding: 10px;
+  background: #fa690f17;
+  border-radius: 14px;
+}
+.careTitle p,
+.coverageRow p {
+  margin: 4px 0;
+  opacity: 0.8;
+}
+.warrantyForm {
+  align-items: end;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+.warrantyForm label {
+  flex: 1 1 230px;
+}
+.warrantyForm button {
+  min-height: 44px;
+}
+.coverageRow {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.coverageRow span {
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #e587151a;
+}
+.coverageRow span[data-ok="true"] {
+  background: #00ad7620;
+  color: #167655;
+}
+[data-theme="dark"] .coverageRow span[data-ok="true"] {
+  color: #79edbd;
+}
+.returnCenter .returnGuide {
+  background: linear-gradient(120deg, #ff76121c, transparent);
+  border: 1px solid var(--line);
+  padding: 24px;
+  border-radius: 18px;
+  color: inherit;
+}
+.returnGuide .returnSteps span {
+  padding: 10px;
+  flex: 1;
+  border-radius: 12px;
+  background: #ff812216;
+}
+.returnCenter .panel {
+  border-radius: 18px;
+  padding: clamp(16px, 3vw, 28px);
+}
+.returnCenter .between,
+.warrantyLookup .between,
+.proofCard .row,
+.proofTabs {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.proofCard {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #ff892007;
+  min-width: 0;
+  margin-block: 10px;
+  overflow-wrap: anywhere;
+}
+.proofFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 12px;
+}
+.proofCard label,
+.proofFields label,
+.proofCard input,
+.proofCard select {
+  min-width: 0;
+  max-width: 100%;
+}
+.proofCard input[type="checkbox"] {
+  width: 18px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.proofCard input[type="file"] {
+  padding: 12px;
+  border: 1px dashed #d78044;
+  width: 100%;
+  margin: 10px 0;
+}
+.proofCard a,
+.warrantyLookup a:not(.solid),
+.returnCenter .between a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.proofTabs {
+  margin-block: 16px;
+  text-transform: capitalize;
+}
+.hero {
+  position: relative;
+}
+.hero .art:after {
+  display: none !important;
+}
+.hero[data-slide] .art {
+  background-size: cover !important;
+  background-position: center !important;
+  mask-image:
+    linear-gradient(90deg, transparent 6%, black 24%),
+    linear-gradient(transparent 0%, black 0% 90%, transparent 94%);
+  mask-composite: intersect;
+}
+.hero[data-slide="0"] .art {
+  background-image: url(/hero.webp);
+  mask-image:
+    linear-gradient(90deg, transparent, black 12%),
+    linear-gradient(90deg, transparent 17%, black 17%),
+    linear-gradient(black 91%, transparent 94%);
+  mask-composite: intersect, add;
+}
+.hero:is([data-slide="1"], [data-slide="2"]) .art {
+  mask-image: linear-gradient(90deg, transparent 7%, black 23%);
+}
+html[data-theme="dark"] .hero[data-slide="0"] .art {
+  background-image: url(/hero.webp);
+}
+html[data-theme="dark"] .hero[data-slide] .art {
+  filter: brightness(0.79) contrast(1.1);
+  mask-image: linear-gradient(90deg, transparent 8%, black 34%);
+}
+.campaignNav {
+  display: flex;
+  position: absolute;
+  z-index: 4;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-inline: 5px;
+  border-radius: 40px;
+  background: #160d085e;
+  backdrop-filter: blur(14px);
+  align-items: center;
+}
+.campaignNav button {
+  width: 26px;
+  height: 28px;
+  display: grid;
+  place-content: center;
+  font-size: 11px;
+  color: white;
+}
+.campaignNav button[aria-pressed]:after {
+  content: "";
+  border-radius: 6px;
+  width: 7px;
+  height: 7px;
+  background: white;
+  transition: width 0.25s;
+}
+.campaignNav button[aria-pressed="true"]:after {
+  width: 22px;
+  background: #ff7a32;
+}
+html:not([data-theme="dark"])
+  body
+  :is(article .picture, .shopTile .picture, .gallery .mainPic) {
+  background: #fcfcfc !important;
+}
+@media (max-width: 720px) {
+  .returnSteps {
+    flex-wrap: wrap;
+  }
+  .warrantyForm button {
+    width: 100%;
+  }
+  .hero[data-slide] .art {
+    mask-image: linear-gradient(transparent, black 26%) !important;
+  }
+  .campaignNav {
+    bottom: 6px;
+  }
+  .proofCard .between {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-slide] .stage,
+  .coverageRow,
+  .proofCard {
+    animation: campaignIn 0.5s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+  }
+  @keyframes campaignIn {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+}
+@media (max-width: 720px) {
+  html body .hero[data-slide] .stage .art {
+    mask-image:
+      linear-gradient(90deg, transparent 0%, #0002 11%, #000 36%),
+      linear-gradient(transparent, #000 20%) !important;
+    mask-composite: intersect !important;
+  }
+  html body .hero .benefits {
+    position: relative;
+    isolation: isolate;
+  }
+  html body .hero .benefits:before {
+    content: "";
+    position: absolute;
+    inset: -10px auto -10px -24px;
+    width: 185px;
+    z-index: -1;
+    background: linear-gradient(90deg, #fff8f2 12%, #fff8f2dd 72%, transparent);
+    mask-image: linear-gradient(transparent, #000 9% 93%, transparent);
+  }
+  html[data-theme="dark"] body .hero .benefits:before {
+    background: linear-gradient(90deg, #1c1613 12%, #1c1613e6 72%, transparent);
+  }
+}

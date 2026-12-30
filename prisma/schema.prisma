@@ -1,0 +1,101 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+model Customer {
+ id Int @id @default(autoincrement())
+ email String @unique
+ phone String @unique
+ name String
+ hash String
+ role String @default("Retail")
+ profile Json @default("{}")
+ code String @unique
+ alias String?
+ credit Decimal @default(0) @db.Decimal(14,2)
+ balance Decimal @default(0) @db.Decimal(14,2)
+ created DateTime @default(now())
+ sessions Session[]
+ orders Sale[]
+ reviews Review[]
+}
+model Session {
+ id String @id
+ user Int
+ customer Customer @relation(fields:[user],references:[id])
+ expires DateTime
+}
+model Product {
+ id String @id
+ name String
+ brand String
+ category String
+ image String
+ details String
+ price Decimal @db.Decimal(14,2)
+ trade Decimal @db.Decimal(14,2)
+ cost Decimal @db.Decimal(14,2)
+ minimum Decimal @default(0) @db.Decimal(14,2)
+ group String @default("")
+ deal Boolean @default(false)
+ featured Boolean @default(false)
+ active Boolean @default(true)
+ warranty Int @default(7)
+ barcode String @unique
+ created DateTime @default(now())
+ inventory Stock[]
+ reviews Review[]
+ @@index([category,brand])
+}
+model Stock {
+ product String
+ item Product @relation(fields:[product],references:[id])
+ warehouse String
+ qty Int
+ @@id([product,warehouse])
+}
+model Movement {
+ id Int @id @default(autoincrement())
+ product String
+ warehouse String
+ before Int
+ after Int
+ actor Int
+ reason String
+ created DateTime @default(now())
+}
+model Sale {
+ id String @id @default(cuid())
+ buyer Int
+ customer Customer @relation(fields:[buyer],references:[id])
+ channel String
+ agent Int?
+ status String
+ paid Boolean @default(false)
+ lines Json
+ info Json
+ total Decimal @db.Decimal(14,2)
+ created DateTime @default(now())
+ updated DateTime @updatedAt
+ @@index([buyer,created])
+}
+model Review {
+ buyer Int
+ customer Customer @relation(fields:[buyer],references:[id])
+ product String
+ item Product @relation(fields:[product],references:[id])
+ stars Int
+ text String
+ @@id([buyer,product])
+}
+model RecordEntry {
+ id String @id @default(cuid())
+ kind String
+ actor Int
+ data Json
+ created DateTime @default(now())
+ @@index([kind,created])
+}

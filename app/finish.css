@@ -1,0 +1,1050 @@
+/* Store locator and returns */
+.branchList {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+.branchList a {
+  display: flex;
+  gap: 9px;
+  text-align: left;
+  align-items: flex-start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.branchList svg,
+.returnGuide svg,
+.claimPhoto svg,
+.previewWarranty svg {
+  color: var(--orange);
+  flex: none;
+}
+.branchList small,
+.claimItem small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.93em;
+  line-height: 1.5;
+}
+.branchList a:hover b,
+.claimItem a {
+  color: var(--deep);
+}
+footer .branchList {
+  margin: 8px 0;
+  font-size: 12px;
+}
+footer .branchList a {
+  white-space: normal;
+  padding: 0;
+}
+.info .branchList a {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  background: var(--surface, #fff);
+}
+.info .branchList a:hover {
+  border-color: var(--orange);
+}
+.returnGuide {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(112deg, var(--pale), var(--surface, #fff));
+}
+.returnGuide > div,
+.returnGuide span,
+.claimItem,
+.previewWarranty,
+.previewActions,
+.previewInfo > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.returnGuide strong {
+  font-size: 19px;
+  letter-spacing: -0.035em;
+}
+.returnGuide p {
+  margin: 10px 0 16px;
+  max-width: 66ch;
+  font-size: 14px;
+}
+.returnSteps {
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+}
+.returnSteps svg {
+  width: 18px;
+}
+.returnCenter,
+.returnCenter .fields > * {
+  min-width: 0;
+}
+.returnCenter .panel {
+  overflow-wrap: anywhere;
+}
+.returnCenter :is(select, textarea, input) {
+  max-width: 100%;
+  width: 100%;
+}
+.returnCenter textarea {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  resize: vertical;
+}
+.claimItem {
+  background: var(--pale);
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.claimItem img,
+.claimPhoto img {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: white;
+}
+.claimItem a {
+  margin-left: auto;
+}
+.claimPhoto {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 13px;
+  padding: 15px;
+  border: 1px dashed var(--deep);
+  border-radius: 12px;
+}
+.claimPhoto input[type="file"] {
+  padding: 4px;
+  border: 0;
+  font-size: 12px;
+}
+.claimHistory {
+  border-left: 3px solid var(--orange);
+}
+/* Native modal top layer */
+body:has(dialog:is(.productPreview, .zoom)[open]) {
+  overflow: hidden;
+}
+dialog.productPreview,
+dialog.zoom {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-height: 90dvh;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 22px;
+  box-shadow: 0 26px 100px #090c1640;
+}
+dialog.productPreview {
+  padding: 0;
+  width: min(750px, 94vw);
+  text-align: left;
+}
+dialog.productPreview::backdrop,
+dialog.zoom::backdrop {
+  background: #11151bcc;
+  backdrop-filter: blur(9px);
+}
+.previewInner {
+  display: grid;
+  grid-template-columns: 43% 57%;
+  position: relative;
+}
+.productPreview .previewMedia {
+  display: grid;
+  place-items: center;
+  background: #f7f6f5;
+}
+.productPreview .previewMedia img {
+  height: 300px;
+  width: 100%;
+  background: none;
+  margin: 0;
+  padding: 26px;
+  object-fit: contain;
+}
+.productPreview .closePreview,
+dialog.zoom button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  inset: 14px 14px auto auto;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  background: #ffffffea;
+  color: #19191d;
+  box-shadow: 0 2px 12px #0001;
+  border: 1px solid #0001;
+}
+.previewInfo {
+  padding: 46px 28px 30px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.previewInfo > small,
+.previewWarranty {
+  font-size: 13px;
+  color: var(--muted);
+}
+.productPreview .previewInfo h2 {
+  font-size: clamp(21px, 2vw, 26px);
+  line-height: 1.19;
+  margin: 8px 0;
+  letter-spacing: -0.04em;
+}
+.productPreview .previewInfo p {
+  display: block;
+  white-space: normal;
+  font-size: 14px;
+  min-height: 0;
+  height: auto;
+  color: var(--muted);
+  margin: 12px 0;
+  overflow: visible;
+  text-transform: none;
+}
+.previewInfo > strong {
+  font-size: 21px;
+}
+.previewWarranty {
+  margin: 12px 0;
+}
+.previewActions {
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+.previewActions .solid {
+  flex: 1;
+  white-space: nowrap;
+}
+.previewInfo > a {
+  font-weight: 600;
+  font-size: 14px;
+  justify-content: center;
+}
+.counter button:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+@media (max-width: 650px) {
+  .previewInner {
+    grid-template-columns: 100%;
+  }
+  .productPreview .previewMedia img {
+    height: clamp(148px, 30dvh, 240px);
+  }
+  .previewInfo {
+    padding: 20px 16px;
+  }
+  .previewActions .solid {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .returnGuide {
+    padding: 15px;
+  }
+  .returnSteps {
+    font-size: 12px;
+  }
+  .returnCenter .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .returnCenter .panel {
+    padding: 14px;
+  }
+  footer .branchList a {
+    padding-block: 5px;
+  }
+}
+/* Neutral carbon surfaces, warm accents */
+@media screen {
+  html[data-theme="dark"],
+  html[data-theme="dark"] body {
+    --ink: #faf9f7;
+    --muted: #c3c6cf;
+    --line: #393d46;
+    --edge: #393d46;
+    --surface: #1c1f26;
+    --pale: #382922;
+    --deep: #ffab78;
+    background: #111318;
+    color: var(--ink);
+    color-scheme: dark;
+  }
+  html[data-theme="dark"] body :is(header, footer, .bottomNav, .links) {
+    background: #15171df5 !important;
+  }
+  html[data-theme="dark"]
+    .retail
+    :is(
+      .productInfo,
+      .tabs,
+      .overview,
+      .kit,
+      .productPreview,
+      .returnCenter,
+      .priceStock,
+      .cartline,
+      .branchList,
+      .counter,
+      .reviewBill,
+      .deliveryLine,
+      .claimItem,
+      .feed,
+      .bagBody,
+      .search,
+      .filterOpen,
+      .catalog,
+      .buy,
+      .variants,
+      .related,
+      .panel
+    ) {
+    color: var(--ink);
+  }
+  html[data-theme="dark"]
+    body
+    :is(
+      .panel,
+      .shopTile,
+      .productInfo,
+      .previewInner,
+      .cartline,
+      .tabs,
+      .feed,
+      .bagBody,
+      .suggestions,
+      .catalog,
+      .claimItem,
+      .returnGuide,
+      .branchList,
+      .fields,
+      .orders,
+      .menuCats,
+      .links
+    )
+    :is(p, small, .field, .eta, .muted, .previewWarranty, .line label) {
+    color: var(--muted) !important;
+  }
+  html[data-theme="dark"]
+    body
+    :is(
+      .panel,
+      .previewInner,
+      .shopTile,
+      .productInfo,
+      .cartline,
+      .bagBody,
+      .tabs,
+      .catalog,
+      .fields,
+      .suggestions,
+      .side,
+      .desk,
+      .branchList
+    )
+    :is(h1, h2, h3, h4, b, strong) {
+    color: inherit;
+  }
+  html[data-theme="dark"]
+    body
+    :is(
+      .pale,
+      .coverage,
+      .kit,
+      .trust,
+      .recap,
+      .claimItem,
+      .orderSummary[aria-expanded="true"],
+      .reviewBill,
+      .serviceChoice:has(:checked),
+      .checkout .steps .active,
+      .banner .copy
+    ) {
+    color: #fff1e6 !important;
+    background: #362a26 !important;
+    border-color: #66402e;
+  }
+  html[data-theme="dark"]
+    body
+    :is(.kit, .trust, .pale, .coverage, .reviewBill, .orderSummary)
+    :is(p, small, b, span, strong) {
+    color: #ffede2 !important;
+  }
+  html[data-theme="dark"]
+    body
+    :is(
+      .serviceChoice,
+      .shopTile,
+      .peek,
+      .tiles > *,
+      .portal .side,
+      .bagRow,
+      .bagBody,
+      .feedDrop,
+      .previewInner,
+      .checkout .steps button,
+      .checkout .steps span,
+      .orderBody,
+      .variants a,
+      .tabs button,
+      .filterOpen,
+      details[open] summary
+    ) {
+    color: var(--ink);
+    background-color: var(--surface);
+    border-color: var(--edge);
+  }
+  html[data-theme="dark"] body :is(.solid, button.solid, a.solid) {
+    background: #ff9355 !important;
+    color: #24150b !important;
+    border-color: transparent;
+  }
+  html[data-theme="dark"]
+    body
+    :is(.solid:hover, button.solid:hover, a.solid:hover) {
+    background: #ffab78 !important;
+  }
+  html[data-theme="dark"]
+    body
+    :is(
+      .outline,
+      .trackParcel,
+      .tabs .active,
+      .variants a.selected,
+      .heading > a,
+      .more,
+      .pager .current,
+      .priceStock .available
+    ) {
+    color: #ffb685;
+  }
+  html[data-theme="dark"]
+    body
+    :is(
+      input:not([type="checkbox"], [type="radio"], [type="range"]),
+      textarea,
+      select
+    ) {
+    background-color: #14171d !important;
+    color: #f8f8fb !important;
+    border-color: #484c56 !important;
+  }
+  html[data-theme="dark"] body ::placeholder {
+    color: #acb0bd;
+    opacity: 1;
+  }
+  html[data-theme="dark"] body :is(.error, .unavailable) {
+    color: #ffada5 !important;
+  }
+  html[data-theme="dark"] body .availability.available {
+    color: #97dfbb !important;
+  }
+  html[data-theme="dark"] body .productPreview .previewMedia {
+    background: #e9e7e4;
+  }
+  html[data-theme="dark"]
+    :is(.zoom, .picture, .gallery button, .categories a, .brands a) {
+    color: #141416;
+  }
+  html[data-theme="dark"] body .invoice :is(.receipt, .shipLabel, .xmSheet) {
+    color: #111 !important;
+    background: white !important;
+    color-scheme: light;
+  }
+  html[data-theme="dark"] body .invoice .receipt :is(small, p, span, b) {
+    color: inherit !important;
+  }
+  html[data-theme="dark"] body .invoice .receipt .branchList svg {
+    color: #111;
+  }
+  html[data-theme="dark"] .loader img {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.themeReveal::view-transition-old(root),
+  html.themeReveal::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  html.themeFade
+    :is(
+      body,
+      main,
+      header,
+      footer,
+      .shopTile,
+      .panel,
+      .side,
+      .counter,
+      input,
+      select,
+      button
+    ) {
+    transition:
+      color 0.32s,
+      background-color 0.32s,
+      border-color 0.32s;
+  }
+  .themeSwitch svg {
+    animation: orbitIn 0.36s ease-out;
+  }
+  @keyframes orbitIn {
+    from {
+      opacity: 0.15;
+      transform: rotate(-65deg) scale(0.7);
+    }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  body:has(.hero) .loader {
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(circle at 50% 45%, #ff77200c, transparent 45%), #fff;
+    animation: fadeOpening 0.32s 0.53s both;
+    z-index: 200;
+  }
+  html[data-theme="dark"] body:has(.hero) .loader {
+    background:
+      radial-gradient(circle at 50% 45%, #f45a0a14, transparent 45%), #111318;
+  }
+  .loader:after {
+    display: none;
+  }
+  .openingMark {
+    width: clamp(140px, 17vw, 210px);
+    animation: markArrival 0.52s cubic-bezier(0.21, 0.78, 0.22, 1) both;
+  }
+  .openingMark img {
+    width: 100%;
+  }
+  .openingTrack {
+    margin: 22px auto 0;
+    width: 70%;
+    height: 2px;
+    background: #a28e812e;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+  .openingTrack:after {
+    content: "";
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #ffb185, #fc5505);
+    animation: progressMark 0.62s ease-out both;
+    transform-origin: left;
+  }
+  @keyframes markArrival {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.95);
+    }
+  }
+  @keyframes progressMark {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes fadeOpening {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}
+
+.invoice .receipt.thermal.roll {
+  text-transform: uppercase;
+  box-sizing: border-box;
+  padding: 0 !important;
+  gap: 2mm;
+  line-height: 1.3;
+  font:
+    8pt/1.32 Poppins,
+    sans-serif;
+  width: 71mm;
+  max-width: 100%;
+  border: 0;
+  color: #111;
+  background: white;
+  box-shadow:
+    0 0 0 3mm white,
+    0 3mm 12mm #0002;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.rollHead {
+  text-align: center;
+}
+.invoice .rollHead .wordmark {
+  width: 31mm;
+  margin: 1mm auto;
+}
+.invoice .rollHead .wordmark img {
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+}
+.rollHead strong {
+  display: block;
+  letter-spacing: 0.13em;
+  font-size: 11pt;
+  margin: 1.5mm auto;
+}
+.invoice .rollHead > img {
+  width: 68mm;
+  max-width: 100%;
+  height: 11mm;
+  object-fit: fill;
+  margin: 0 auto 0.6mm;
+}
+.rollMeta {
+  border-top: 0.3mm dashed;
+  padding-top: 1.5mm;
+}
+.rollMeta > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 2mm;
+  text-align: right;
+}
+.rollMeta b {
+  white-space: nowrap;
+}
+.rollRate,
+.rollHeading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1mm;
+}
+.rollHeading {
+  font-weight: 700;
+  border-block: 0.4mm solid;
+  padding-block: 1mm;
+}
+.rollItem {
+  padding-block: 1mm;
+  border-bottom: 0.25mm dotted;
+  break-inside: avoid;
+}
+.rollItem small,
+.roll .branchList small {
+  font-size: 7pt;
+}
+.roll .billFoot {
+  margin: 0;
+  padding-top: 1mm;
+}
+.rollQr {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 21mm 1fr;
+  font-size: 7pt;
+  gap: 1mm;
+}
+.invoice .rollQr img {
+  width: 21mm;
+  height: 21mm;
+  max-height: 21mm;
+  max-width: 100%;
+}
+.rollThank {
+  text-align: center;
+  padding: 1.4mm 0;
+  border-block: 0.3mm solid;
+  font-size: 8pt;
+}
+.roll .branchList {
+  gap: 1.1mm;
+  font-size: 7.5pt;
+}
+.roll .branchList a {
+  gap: 1.2mm;
+}
+.roll .branchList svg {
+  width: 3.8mm;
+  height: 3.8mm;
+  color: black;
+}
+.roll .branchList small {
+  color: inherit;
+}
+@media print {
+  .invoice .receipt.thermal.roll {
+    box-shadow: none !important;
+    height: auto;
+    break-inside: auto;
+    break-after: auto;
+  }
+  .loader {
+    display: none !important;
+  }
+}
+
+html[data-theme="dark"] body footer .wash {
+  background: #171a20 !important;
+  color: #f1f3fa;
+}
+html[data-theme="dark"] body .infoLinks a,
+html[data-theme="dark"] body footer .links a {
+  color: #cbd1dc !important;
+}
+html[data-theme="dark"] body :is(.infoLinks, footer .links) a:hover {
+  color: #ffab75 !important;
+}
+html[data-theme="dark"] body a.skip {
+  background: #20242c;
+  color: white !important;
+}
+.productPreview .previewMedia img {
+  mix-blend-mode: multiply;
+}
+
+body footer .wash .newsletter,
+body footer .wash .newsletter > div:first-of-type,
+body footer .wash .newsletter h2 {
+  color: #fff !important;
+}
+body footer .wash .newsletter button {
+  color: #21160e !important;
+  background: #ff9858 !important;
+}
+body footer .wash .newsletter button:hover {
+  background: #ffad7a !important;
+}
+html[data-theme="dark"] body footer .wash .newsletter {
+  background: #252831 !important;
+}
+html[data-theme="dark"] body footer .newsletter > div:last-child,
+html[data-theme="dark"] body footer .newsletter input[name] {
+  background: #14161c !important;
+  color: #faf9f7 !important;
+}
+
+/* Domestic parcel waybill. Keep routing and collection legible in monochrome. */
+.invoice .sticker.shipLabel.waybill {
+  background: white;
+  color: #121417;
+  font:
+    500 9pt/1.24 "Inter Variable",
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  print-color-adjust: exact;
+  border-radius: 1.4mm;
+  overflow-wrap: anywhere;
+  width: min(91mm, 100%);
+  min-height: 140mm;
+}
+.invoice .waybill > * {
+  padding: 2mm 3mm;
+  border-color: #202124;
+}
+.invoice .waybill .shipHead {
+  min-height: 12mm;
+  font-size: 11pt;
+}
+.invoice .waybill .shipHead strong {
+  font-size: 10pt;
+  padding: 1mm 3mm;
+  line-height: 1.15;
+  border-radius: 0.8mm;
+}
+.invoice .waybill .courierMark {
+  width: 21mm;
+  height: 7mm;
+  object-fit: contain;
+}
+.invoice .waybill .trackingLabel {
+  padding: 2.4mm 1mm 1.7mm;
+}
+.invoice .waybill .trackingLabel img {
+  width: 100%;
+  height: 16mm;
+  max-height: none;
+  object-fit: fill;
+}
+.invoice .waybill .trackingLabel b {
+  letter-spacing: 0.16em;
+  margin-top: 1mm;
+  font-size: 11pt;
+}
+.invoice
+  .waybill
+  :is(.routeBand, .collect, .originLabel, .waybillRefs, .signOff) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2mm;
+}
+.invoice .waybill .routeBand {
+  background: #191c20;
+  color: white !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 10pt;
+}
+.invoice .waybill .routeBand b {
+  margin-right: auto;
+  color: white !important;
+}
+.invoice .waybill .routeBand span {
+  color: white !important;
+  font-size: 9pt;
+}
+.invoice .waybill .destination {
+  padding-block: 3mm;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.invoice .waybill small,
+.invoice .waybill .collect span {
+  font-weight: 700;
+  font-size: 7pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.invoice .waybill .destination h2 {
+  font-size: 14pt;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  margin: 1mm 0;
+}
+.invoice .waybill .destination p {
+  margin: 0 0 2mm;
+  font-size: 10.5pt;
+  line-height: 1.3;
+}
+.invoice .waybill .destination strong {
+  font-size: 10pt;
+  margin-top: auto;
+}
+.invoice .waybill .collect {
+  background: #f2f3f4;
+  border-block: 0.5mm solid;
+  text-align: left;
+  padding-block: 2.6mm;
+}
+.invoice .waybill .collect b {
+  font-size: 13pt;
+  letter-spacing: -0.02em;
+  text-align: right;
+}
+.invoice .waybill .originLabel {
+  font-size: 8pt;
+  line-height: 1.35;
+}
+.invoice .waybill .originLabel img {
+  width: 20mm;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(1);
+}
+.invoice .waybill .originLabel b {
+  display: block;
+  margin-top: 0.6mm;
+}
+.invoice .waybill .originLabel p {
+  margin: 0;
+}
+.invoice .waybill .waybillRefs small {
+  display: block;
+  margin-bottom: 0.8mm;
+}
+.invoice .waybill .waybillRefs div + div {
+  border-left: 0.25mm solid #abaeb1;
+  padding-left: 3mm;
+}
+.invoice .waybill .signOff {
+  border: 0;
+  padding-block: 2mm 6mm;
+  font-size: 7pt;
+}
+.invoice .waybill .signOff span {
+  width: 47%;
+  border-bottom: 0.22mm dotted;
+  padding-bottom: 4.5mm;
+}
+@media print {
+  .invoice .sticker.shipLabel.waybill {
+    width: 91mm;
+    height: 140mm;
+  }
+}
+
+.invoice .waybill[data-compact="true"] .destination {
+  padding-block: 1.5mm;
+}
+.invoice .waybill[data-compact="true"] .destination h2 {
+  font-size: 11pt;
+}
+.invoice .waybill[data-compact="true"] .destination p {
+  font-size: 9pt;
+  line-height: 1.2;
+  margin-bottom: 1mm;
+}
+.invoice .waybill[data-compact="true"] .signOff {
+  padding-bottom: 2mm;
+}
+
+.invoice .sticker.shipLabel.waybill {
+  border: 0.38mm solid #172231;
+  border-radius: 2mm;
+  overflow: hidden;
+  font-family: "Inter Variable", Arial, sans-serif;
+}
+.invoice .waybill .shipHead {
+  border-top: 1.15mm solid #172231;
+  padding-block: 1.5mm;
+}
+.invoice .waybill .waybillCarrier {
+  display: grid;
+  gap: 0.45mm;
+  text-transform: uppercase;
+}
+.invoice .waybill .waybillCarrier small {
+  font-size: 7pt;
+  color: #454d59 !important;
+  letter-spacing: 0.13em;
+}
+.invoice .waybill .waybillCarrier b {
+  font-weight: 820;
+  letter-spacing: -0.02em;
+}
+.invoice .waybill .shipHead strong {
+  border: 0.45mm solid #162131;
+  background: white !important;
+  color: #162131 !important;
+  border-radius: 1.1mm;
+  font-size: 11pt;
+}
+.invoice .waybill .trackingLabel {
+  border-top: 0.28mm dashed #697481;
+  padding-inline: 3mm;
+}
+.invoice .waybill .routeBand {
+  background: #162131;
+  border-left: 1.8mm solid #f36b16;
+}
+.invoice .waybill .destination small {
+  display: flex;
+  align-items: center;
+  gap: 1mm;
+}
+.invoice .waybill .destination strong {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.invoice .waybill .collect {
+  background: #fff4e9 !important;
+  border-block: 0.35mm solid #182332;
+  padding-block: 2mm;
+}
+.invoice .waybill .collect b {
+  font-weight: 830;
+}
+.invoice .waybill .waybillRefs {
+  border-top: 0.25mm solid #adb5c0;
+  background: #f4f6f9;
+}
+.invoice .waybill .originLabel img {
+  filter: none;
+}
+.invoice .waybill .signOff {
+  padding-bottom: 3.6mm;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.invoice .waybill .collect:empty {
+  background: white !important;
+  border-color: transparent !important;
+}
+.invoice .waybill .shipHead .courierMark {
+  width: 32mm;
+  height: 9mm;
+  object-position: left center;
+}
+.invoice .waybill .destination p {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.reviewLink {
+  display: inline-flex;
+  align-self: start;
+  color: inherit;
+  padding: 12px 16px;
+  border: 1px solid #fa783c85;
+  border-radius: 14px;
+  font-weight: 600;
+}
+@media screen {
+  html:not([data-intro]) body:has(.hero) .loader {
+    display: none;
+  }
+  header:has(.wrap.top) {
+    backdrop-filter: blur(24px) saturate(150%);
+    background: rgb(255 255 255/0.86);
+  }
+  html[data-theme="dark"] header:has(.wrap.top) {
+    background: rgb(19 21 26/0.9);
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-intro] body:has(.hero) .loader {
+    animation: fadeOpening 0.55s 3.95s both;
+    pointer-events: none;
+  }
+  html[data-intro] .openingMark {
+    animation: openingFloat 4.5s cubic-bezier(0.2, 0.78, 0.2, 1) both;
+  }
+  html[data-intro] .openingTrack:after {
+    animation: progressMark 3.95s cubic-bezier(0.32, 0.7, 0.3, 1) both;
+  }
+  @keyframes openingFloat {
+    0% {
+      opacity: 0;
+      transform: translateY(14px) scale(0.85);
+    }
+    25%,
+    80% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      transform: scale(1.09);
+      opacity: 0;
+    }
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+}

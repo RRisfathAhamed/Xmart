@@ -1,0 +1,448 @@
+.xmPreview {
+  overflow: auto;
+  margin: 16px auto;
+}
+.xmProbe {
+  position: fixed;
+  top: 0;
+  left: -200vw;
+  height: 0;
+  width: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+.invoice .xmSheet {
+  --orange: #ef570d;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  background: white;
+  color: #191b20;
+  width: 142.2mm;
+  height: 200mm;
+  display: grid;
+  grid-template-rows: 30mm 133mm 37mm;
+  font:
+    400 8pt/1.23 Poppins,
+    sans-serif;
+  letter-spacing: 0;
+  print-color-adjust: exact;
+  overflow-wrap: anywhere;
+  margin: 0 auto;
+  position: relative;
+}
+.xmSheet * {
+  box-sizing: border-box;
+}
+.xmSheet :is(b, strong, small, span, a) {
+  font-size: inherit;
+  color: inherit;
+}
+.xmSheet a {
+  text-decoration: none;
+}
+.xmSheet img {
+  display: block;
+  border-radius: 0;
+}
+.xmSheet .xDark {
+  display: none;
+}
+.xmHeader,
+.xmBody,
+.xmFoot {
+  margin-inline: 2.5mm;
+}
+.xmBrand,
+.xmTitle,
+.xmBrand a,
+.xmCode {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.xmSheet .xmBrand .wordmark,
+.xmSheet .xmBrand .xLight {
+  display: block;
+  width: 30.8mm;
+  height: auto;
+}
+.xmBrand {
+  align-items: flex-start;
+  padding-top: 0.75mm;
+  height: 13.3mm;
+}
+.xmBrand small {
+  display: block;
+  font: 600 7pt/1.2 Poppins;
+  margin-top: 1.6mm;
+}
+.xmBrand a {
+  gap: 1.4mm;
+  margin-right: 0;
+  text-align: right;
+  font-size: 7pt;
+  line-height: 1.06;
+}
+.xmBrand svg {
+  width: 5.5mm;
+  height: 5.5mm;
+  stroke-width: 1.2;
+}
+.xmBrand a strong {
+  display: block;
+  font-size: 8.8pt;
+  letter-spacing: -0.02em;
+}
+.xmBrand a span,
+.xmThanks span {
+  color: var(--orange);
+}
+.xmTitle {
+  height: 12.5mm;
+}
+.xmTitle strong {
+  position: relative;
+  top: 0.85mm;
+  font-size: 16.7pt;
+  line-height: 1;
+  font-weight: 700;
+}
+.xmTitle strong:after {
+  position: absolute;
+  top: calc(100% + 1mm);
+  content: "";
+  display: block;
+  background: linear-gradient(90deg, var(--orange), #fff);
+  height: 1mm;
+  width: 12.4mm;
+}
+.xmCode {
+  height: 11mm;
+  width: 67mm;
+  border-radius: 2.7mm;
+  background: #fff1e6;
+  font-size: 9pt;
+}
+.xmCode b {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+}
+.xmCode > div {
+  width: 37mm;
+  border-left: 0.25mm solid #bfb6af;
+  text-align: center;
+}
+.xmCode img {
+  width: 32mm;
+  height: 7mm;
+  margin: auto;
+  object-fit: fill;
+}
+.xmCode.longCode {
+  width: 86mm;
+  height: 14mm;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 7pt;
+  gap: 0.6mm;
+}
+.xmCode.longCode b {
+  flex: none;
+}
+.xmCode.longCode > div {
+  border: 0;
+  width: 100%;
+}
+.xmCode.longCode img {
+  width: 76mm;
+  height: 7.8mm;
+}
+.xmCode.longCode small {
+  display: none;
+}
+.xmBody {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 0;
+}
+.xmBody > * {
+  flex: none;
+}
+
+.xmMeta {
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  padding: 2.6mm 0 3mm;
+  border-top: 0.25mm solid #dedfe2;
+  min-height: 21mm;
+  font-size: 8pt;
+}
+.xmFacts {
+  display: grid;
+  align-content: space-between;
+  gap: 0.7mm;
+}
+.xmFacts > div {
+  display: grid;
+  grid-template-columns: 25mm 2.5mm auto;
+  align-items: baseline;
+}
+.xmMeta b,
+.xmMethods div b,
+.xmBranches b {
+  color: #42454c;
+  text-transform: uppercase;
+  font-size: 7pt;
+  letter-spacing: 0.055em;
+  font-weight: 600;
+}
+.xmBilling {
+  border-left: 0.25mm solid #dadbe0;
+  display: grid;
+  grid-template-columns: 13mm 1fr;
+  padding-left: 4mm;
+  line-height: 3.8mm;
+}
+.xmBilling strong {
+  font-size: 8.5pt;
+  font-weight: 600;
+}
+.xmColumns,
+.xmRow {
+  display: grid;
+  grid-template-columns: 6% 15% 34% 7% 18% 20%;
+  padding: 0 2mm;
+  align-items: center;
+  break-inside: avoid;
+  line-height: 3.75mm;
+  font-size: 8pt;
+}
+.xmColumns {
+  height: 7.8mm;
+  background: #222429;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-left: 1mm solid var(--orange);
+  padding-left: 1mm;
+  font-size: 7pt;
+}
+.xmColumns b {
+  font-weight: 600;
+}
+.xmRow {
+  min-height: 6.25mm;
+  padding-block: 1.1mm;
+  border-bottom: 0.18mm solid #dddfe1;
+}
+.xmRow:nth-child(odd) {
+  background: #fafafa;
+}
+.xmRow > div:nth-child(-n + 3) {
+  padding-right: 1.3mm;
+}
+.xmRow > div:nth-child(-n + 2) {
+  font-size: 7pt;
+  color: #51555a;
+}
+.xmRow b,
+.xmRow > div:last-child {
+  font-weight: 500;
+}
+.xmRow > div:nth-child(3) > div {
+  font-size: 7pt;
+  color: #50545b;
+}
+.xmColumns > :nth-child(n + 4),
+.xmRow > :nth-child(n + 4) {
+  text-align: right;
+}
+.xmSettlement {
+  margin-top: auto;
+  border-top: 0.25mm solid #d7d9db;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.8mm 3mm;
+  padding: 1.7mm 0;
+  font-size: 7pt;
+}
+.xmSettlement span {
+  margin-right: 1.2mm;
+  color: #53565a;
+}
+.xmFoot {
+  position: relative;
+  border-top: 0.4mm solid #202329;
+}
+.xmThanks,
+.xmPage {
+  position: absolute;
+  top: 2mm;
+  font-size: 7pt;
+  line-height: 4mm;
+}
+.xmThanks b {
+  font-weight: 600;
+}
+.xmPage {
+  right: 49mm;
+}
+.xmMethods {
+  position: absolute;
+  top: 7.4mm;
+  left: 0;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 34mm 28mm 1fr;
+  width: 88mm;
+  height: 18mm;
+  text-align: center;
+  font-size: 7pt;
+  line-height: 3.35mm;
+}
+.xmMethods a {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 0.6mm;
+}
+.xmMethods a b {
+  font-weight: 500;
+}
+.xmMethods img {
+  width: 17mm;
+  height: 17mm;
+}
+.xmMethods svg {
+  display: block;
+  width: 7mm;
+  height: 4.8mm;
+  margin: 0 auto 0.8mm;
+  color: var(--orange);
+  stroke-width: 1.45;
+}
+.xmMethods div {
+  padding-inline: 1mm;
+  border-left: 0.2mm solid #e4e5e6;
+}
+.xmMethods div b {
+  display: block;
+  margin-bottom: 0.35mm;
+  color: #55585c;
+}
+.continuing .xmMethods {
+  grid-template-columns: 40mm 40mm;
+  justify-content: start;
+}
+.continuing .xmMethods div:first-child {
+  border: 0;
+}
+.xmSummary,
+.xmCarry {
+  position: absolute;
+  right: 0;
+  top: 1.8mm;
+  width: 46mm;
+  font-size: 7.5pt;
+  line-height: 4.6mm;
+}
+.xmSummary > div,
+.xmCarry > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-inline: 2mm;
+  gap: 1mm;
+}
+.xmSummary b,
+.xmCarry strong {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.xmSummary > div:last-child,
+.xmCarry > div:nth-child(2) {
+  margin-top: 1mm;
+  color: white;
+  background: var(--orange);
+  line-height: 7.3mm;
+  font-size: 9pt;
+  font-weight: 600;
+  border-radius: 1mm;
+}
+.xmSummary > div:last-child b {
+  font-weight: 700;
+}
+.xmCarry > div:nth-child(2) {
+  background: #222429;
+  font-size: 7.6pt;
+}
+.xmCarry small {
+  display: block;
+  margin-top: 1mm;
+  text-align: right;
+  font-size: 7pt;
+}
+.xmBranches {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10mm;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1.8mm;
+  border-top: 0.25mm solid #bbbfc3;
+  font-size: 7pt;
+  line-height: 3.55mm;
+}
+.xmBranches b {
+  display: block;
+  color: #191b20;
+  letter-spacing: 0.02em;
+  font-size: 7.4pt;
+}
+.xmBranches div:nth-child(2) {
+  text-align: center;
+}
+.xmBranches div:last-child {
+  text-align: right;
+}
+@media screen {
+  .invoice:has(.xmPreview) {
+    max-width: 680px;
+  }
+  .xmPreview {
+    background: #eae9e8;
+    padding: 16px;
+    border-radius: 12px;
+  }
+  .xmPreview .xmSheet {
+    box-sizing: content-box;
+    padding: 6mm 2.9mm 4mm;
+    box-shadow: 0 3px 10px #17191b14;
+  }
+  .xmPreview .xmSheet + .xmSheet {
+    margin-top: 16px;
+  }
+}
+@media print {
+  .xmProbe {
+    display: none;
+  }
+  .xmPreview {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .xmSheet {
+    break-inside: avoid;
+    break-after: page;
+  }
+  .xmSheet:last-child {
+    break-after: auto;
+  }
+}

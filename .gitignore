@@ -1,0 +1,12 @@
+.env
+.env.*
+private/
+node_modules/
+.next/
+.next-*/
+output/
+*.log
+*.tsbuildinfo
+preview-host/
+role-preview/
+xmart-preview/

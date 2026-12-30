@@ -1,0 +1,1179 @@
+@media screen {
+  .operations:has(.office:not(.pos)) {
+    --orange: #425ae4;
+    --hot: #334bcc;
+    --soft: #edf0ff;
+    --wash: #f4f6fb;
+    --line: #e1e6f0;
+    --ink: #172238;
+    --muted: #596984;
+  }
+  html[data-theme="dark"] .operations:has(.office:not(.pos)) {
+    --orange: #94a5ff;
+    --hot: #afbdff;
+    --soft: #293257;
+    --wash: #101522;
+    --line: #343f55;
+    --ink: #f3f5ff;
+    --muted: #b9c5dd;
+    --paper: #1b2334;
+  }
+  .operations .office:not(.pos) .side {
+    background: #101c32 !important;
+    color: #f4f7ff;
+    --paper: #101c32;
+    --line: #273550;
+    --muted: #9eacc5;
+    --ink: #edf3ff;
+    --hot: #fff;
+    --soft: #2b4070;
+    --wash: #1d2c48;
+  }
+  .office:not(.pos) .side nav h4 {
+    color: #92a2bf;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .operations .office:not(.pos) .side nav a {
+    color: #d2dbec;
+    background: transparent;
+  }
+  .operations .office:not(.pos) .side nav a:hover {
+    background: #223655;
+    color: #fff;
+  }
+  .operations .office:not(.pos) .side nav a[aria-current="page"] {
+    background: #435ce2;
+    color: white;
+  }
+  .operations .office:not(.pos) .side nav a svg,
+  .operations .office:not(.pos) .side nav a span {
+    color: inherit;
+  }
+  .office:not(.pos) .officeBrand .logo {
+    background: #fff;
+    border-radius: 8px;
+    padding: 6px 10px;
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    max-width: 100%;
+  }
+  .operations .office:not(.pos) .solid {
+    background: #4059db;
+    border-color: #4059db;
+    color: white;
+  }
+  .operations .office:not(.pos) .solid:hover {
+    background: #3144b5;
+  }
+  .operations .office:not(.pos) :is(input, textarea, select):focus {
+    border-color: var(--orange);
+    outline-color: var(--orange);
+    box-shadow: 0 0 0 3px var(--soft);
+  }
+  .operations .office:not(.pos) input {
+    accent-color: #4059db;
+  }
+  .productEdit {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(330px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .editStack,
+  .editPanel,
+  .methodFields,
+  .workspacePanels {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+  .editPanel,
+  .methodFields,
+  .workspacePanels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .editPanel,
+  .editSave,
+  .workPanel {
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: var(--paper);
+    padding: 20px;
+    min-width: 0;
+  }
+  .editPanel :is(h3, .wide, .editSwitch),
+  .editSave,
+  .workspacePanels .wide {
+    grid-column: 1/-1;
+  }
+  .editPanel h3,
+  .workPanel h3,
+  .methodSettings h3 {
+    font-size: 16px;
+    margin: 0 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    letter-spacing: -0.025em;
+  }
+  .editPanel small,
+  .workPanel small,
+  .methodSettings small,
+  .photoPicker small {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 450;
+  }
+  .editPanel label,
+  .methodFields label,
+  .workPanel label {
+    font-size: 13px;
+    font-weight: 550;
+    min-width: 0;
+  }
+  .editPanel :is(input:not([type="checkbox"], [type="file"]), select, textarea),
+  .workPanel textarea,
+  .photoPicker input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 9px;
+    margin-top: 6px;
+    font:
+      400 14px/1.4 "Inter Variable",
+      sans-serif;
+  }
+  .editPanel input[readonly] {
+    background: var(--wash);
+  }
+  .editPanel textarea,
+  .workPanel textarea {
+    resize: vertical;
+  }
+  .editPanel a,
+  .editSave a,
+  .workPanel a {
+    color: var(--hot);
+    font-size: 13px;
+    font-weight: 550;
+  }
+  .editSwitch,
+  .editSave,
+  .mainShot b,
+  .photoPicker :is(header, footer, label),
+  .editThumbs > div > div,
+  .methodSettings fieldset label,
+  .workBar,
+  .workStats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .editPanel input[type="checkbox"],
+  .methodSettings input[type="checkbox"] {
+    height: 17px;
+    width: 17px;
+    flex-shrink: 0;
+  }
+  .photoEdit {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mainShot {
+    position: relative;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    background: var(--wash);
+    border-radius: 12px;
+    min-height: 176px;
+    color: var(--muted);
+  }
+  .mainShot:has(img) {
+    background: #f5f6f9;
+  }
+  .mainShot img {
+    width: 100%;
+    height: 215px;
+    object-fit: contain;
+    padding: 14px;
+  }
+  .mainShot b {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--paper);
+    color: var(--hot);
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+  }
+  .mainShot b svg {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+  }
+  .editThumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+    gap: 8px;
+  }
+  .editThumbs > div {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    cursor: grab;
+    overflow: hidden;
+  }
+  .editThumbs > div:first-child {
+    border-color: var(--orange);
+  }
+  .editThumbs img {
+    width: 100%;
+    height: 84px;
+    object-fit: contain;
+    background: #f5f6f9;
+    padding: 6px;
+  }
+  .editThumbs > div > div {
+    gap: 0;
+    justify-content: space-evenly;
+  }
+  .editThumbs button,
+  .photoPicker button:not(.solid) {
+    display: grid;
+    place-items: center;
+    min-width: 28px;
+    min-height: 33px;
+    color: var(--ink);
+  }
+  .editThumbs svg {
+    height: 15px;
+    width: 15px;
+  }
+  .editThumbs button:hover {
+    color: var(--hot);
+  }
+  .editThumbs > div:first-child button:nth-child(2) svg {
+    fill: var(--orange);
+    color: var(--orange);
+  }
+  .productEdit button:disabled {
+    opacity: 0.42;
+  }
+  .productEdit [role="alert"] {
+    color: #ce343b;
+    margin-right: auto;
+  }
+  .productEdit .libDrop {
+    margin: 0;
+    padding: 16px;
+  }
+  .editSave {
+    position: sticky;
+    bottom: 10px;
+    z-index: 3;
+    justify-content: flex-end;
+    gap: 20px;
+    padding: 12px 18px;
+    box-shadow: 0 6px 24px #10234912;
+    flex-wrap: wrap;
+  }
+  .office .photoPicker,
+  .productEdit .photoPicker {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    width: min(810px, 95vw);
+    max-height: 90dvh;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 18px;
+    overflow: auto;
+  }
+  .photoPicker::backdrop {
+    background: #07142a88;
+    backdrop-filter: blur(4px);
+  }
+  .photoPicker :is(header, footer) {
+    position: static;
+    padding: 0;
+    margin: 0;
+    min-height: 0;
+    height: auto;
+    background: var(--paper);
+    color: inherit;
+    justify-content: space-between;
+    border: 0;
+  }
+  .photoPicker header h2 {
+    font-size: 19px;
+    margin: 0;
+  }
+  .photoPicker label {
+    margin: 12px 0;
+  }
+  .pickerGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+    gap: 10px;
+    max-height: 55dvh;
+    overflow: auto;
+    padding: 3px;
+  }
+  .pickerGrid button {
+    position: relative;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    padding: 7px;
+    min-width: 0;
+    gap: 4px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .pickerGrid button[aria-pressed="true"] {
+    border-color: var(--hot);
+    background: var(--soft);
+  }
+  .pickerGrid img {
+    height: 105px;
+    width: 100%;
+    object-fit: contain;
+    background: #f4f5f9;
+    border-radius: 7px;
+  }
+  .pickerGrid svg {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    color: #fff;
+    background: #4059db;
+    border-radius: 6px;
+  }
+  .photoPicker footer {
+    margin-top: 12px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  .photoPicker footer .solid {
+    margin-left: auto;
+  }
+  .methodSettings,
+  .bankManage,
+  .depositTiles,
+  .cashInstructions {
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    background: var(--wash);
+  }
+  .methodSettings fieldset {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    border: 0;
+    padding: 0;
+    margin: 18px 0;
+  }
+  .methodSettings legend {
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .methodSettings fieldset label {
+    padding: 10px 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .methodSettings fieldset label:has(:checked) {
+    background: var(--soft);
+    color: var(--hot);
+    border-color: var(--orange);
+  }
+  .methodFields,
+  .bankManage {
+    margin: 14px 0;
+  }
+  .depositTiles .serviceChoice,
+  .bankManage .between {
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 12px;
+    overflow-wrap: anywhere;
+  }
+  .depositTiles .serviceChoice:has(:checked) {
+    border: 1px solid var(--orange);
+    background: var(--soft);
+  }
+  .bankDetails > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .bankDetails small {
+    display: block;
+  }
+  @media (max-width: 1190px) {
+    .productEdit {
+      grid-template-columns: 1fr;
+    }
+    .photoEdit {
+      grid-row: 1;
+    }
+    .editStack {
+      display: contents;
+    }
+    .editSave {
+      bottom: 0;
+    }
+  }
+  @media (max-width: 760px) {
+    .workspacePanels {
+      grid-template-columns: 1fr;
+    }
+    .editPanel,
+    .workPanel {
+      padding: 14px;
+      gap: 12px;
+    }
+    .editThumbs button {
+      min-height: 40px;
+    }
+    .editPanel,
+    .methodFields {
+      grid-template-columns: 1fr;
+    }
+    .editSave {
+      padding: 10px;
+      gap: 12px;
+    }
+    .editPanel label {
+      font-size: 14px;
+    }
+    .office .photoPicker,
+    .productEdit .photoPicker {
+      padding: 11px;
+    }
+    .pickerGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .officeContent,
+    .photoPicker[open] {
+      animation: officeArrive 0.22s ease-out;
+    }
+    @keyframes officeArrive {
+      from {
+        opacity: 0.4;
+        transform: translateY(4px);
+      }
+    }
+  }
+}
+@media screen {
+  .office .editStack {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workBar,
+  .workLine,
+  .monthlyBar,
+  .stockLine,
+  .stockLine > a,
+  .storePromo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .workBar {
+    flex-wrap: wrap;
+    margin: 6px 0;
+  }
+  .office .workBar :is(input:not([type="checkbox"]), select) {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 10px 12px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .office .workBar input[type="search"] {
+    flex: 1;
+    min-width: min(180px, 100%);
+  }
+  .workBar :is(a:not(.solid), button:not(.solid)) {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 11px;
+    font-weight: 550;
+    font-size: 13px;
+    gap: 6px;
+    color: var(--hot);
+    border-radius: 9px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .workBar :is(a, button):hover {
+    border-color: var(--orange);
+  }
+  .workBar svg,
+  .workLine svg {
+    width: 17px;
+    height: 17px;
+  }
+  .workBar button:disabled {
+    opacity: 0.45;
+  }
+  .workStats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+  }
+  .workStats > div {
+    display: grid;
+    gap: 7px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px;
+  }
+  .workStats b {
+    font-size: 19px;
+    letter-spacing: -0.04em;
+  }
+  .workStats small,
+  .workLine small,
+  .stockLine small,
+  .workBar small {
+    color: var(--muted);
+    font-size: 12px;
+    display: block;
+  }
+  .workLine,
+  .stockLine {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  .workLine:last-child,
+  .stockLine:last-child {
+    border: 0;
+  }
+  .workLine > :last-child {
+    margin-left: auto;
+  }
+  .workLine img,
+  .stockLine img {
+    width: 48px;
+    height: 48px;
+    border-radius: 9px;
+    background: #f6f7fb;
+    object-fit: contain;
+    padding: 4px;
+  }
+  .monthlyBar {
+    margin: 16px 0;
+    font-size: 12px;
+    font-weight: 550;
+  }
+  .monthlyBar span {
+    flex: 1;
+    background: var(--wash);
+    border-radius: 6px;
+    height: 10px;
+  }
+  .monthlyBar i {
+    display: block;
+    background: var(--orange);
+    height: 100%;
+    border-radius: 6px;
+  }
+  .stockRows .stockLine > a {
+    flex: 1;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .stockLine > span {
+    width: 15%;
+  }
+  .stockLine mark {
+    min-width: 65px;
+    text-align: center;
+  }
+  .workPanel summary {
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .workPanel[open] > summary,
+  .workPanel h3 {
+    margin-bottom: 14px;
+  }
+  .storePromo {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: var(--soft);
+  }
+  .storePromo img {
+    width: 90px;
+    max-height: 80px;
+    object-fit: contain;
+  }
+  .storePromo span {
+    flex: 1;
+    display: grid;
+    gap: 4px;
+  }
+  .storePromo b {
+    font-size: 18px;
+  }
+  @media (max-width: 760px) {
+    .stockLine {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      font-size: 12px;
+      gap: 7px;
+    }
+    .stockLine > a {
+      grid-column: span 2;
+    }
+    .stockLine > span {
+      width: auto;
+      white-space: nowrap;
+    }
+    .workBar {
+      gap: 6px;
+    }
+    .workStats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .workStats b {
+      font-size: 16px;
+      overflow-wrap: anywhere;
+    }
+    .workStats > div {
+      padding: 11px;
+    }
+  }
+}
+@media screen {
+  .office .metrics > div {
+    position: relative;
+  }
+  .office .metricLink {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: 10px;
+  }
+  .office .metricLink:hover {
+    background: #6071ee0a;
+    box-shadow: inset 0 0 0 1px var(--orange);
+  }
+  .officeSub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 18px;
+  }
+  .officeSub a {
+    font-size: 13px;
+    font-weight: 540;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    background: var(--paper);
+    border-radius: 9px;
+    padding: 9px 12px;
+  }
+  .officeSub a:hover,
+  .officeSub a[aria-current] {
+    background: var(--soft);
+    color: var(--hot);
+    border-color: var(--hot);
+  }
+  .office :is(#banks, #methods, #general, #integrations) {
+    scroll-margin-top: 90px;
+  }
+  .office .workBar button {
+    cursor: pointer;
+  }
+  .office .workBar .solid {
+    margin-left: auto;
+  }
+  .office .workPanel :is(input, select, textarea) {
+    max-width: 100%;
+  }
+  .office .workPanel p {
+    overflow-wrap: anywhere;
+  }
+  .office .side nav {
+    scrollbar-width: thin;
+    scrollbar-color: #455372 transparent;
+  }
+  .office .side .officeBrand .logo img {
+    filter: none;
+  }
+  .office .libHead label input {
+    border: 0 !important;
+    height: 36px !important;
+    box-shadow: none !important;
+  }
+  .office .libHead label:focus-within {
+    border: 1px solid var(--orange);
+  }
+  @media (max-width: 600px) {
+    .officeSub {
+      flex-wrap: nowrap;
+      overflow: auto;
+      scrollbar-width: thin;
+      padding-bottom: 5px;
+      max-width: 100%;
+    }
+    .officeSub a {
+      white-space: nowrap;
+    }
+    .office .workBar .solid {
+      margin-left: 0;
+    }
+  }
+}
+
+.controlDesk {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--ink);
+  animation: controlIn 0.25s ease-out;
+}
+.controlDesk > * {
+  min-width: 0;
+}
+.controlHero,
+.controlRow,
+.controlDesk summary {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.controlHero {
+  padding: 22px;
+  background: linear-gradient(115deg, var(--paper), var(--soft));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.controlHero > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--paper);
+  color: var(--orange);
+  border: 1px solid var(--line);
+  height: 50px;
+  width: 50px;
+  border-radius: 15px;
+}
+.controlHero h2 {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+.controlDesk p,
+.controlDesk small {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.controlDesk small {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+}
+.controlDesk summary,
+.controlRow {
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.controlDesk summary {
+  cursor: pointer;
+  flex-wrap: nowrap;
+  font-weight: 600;
+  gap: 8px;
+}
+.controlDesk summary b {
+  margin-left: auto;
+  color: var(--hot);
+  font-size: 12px;
+  text-align: right;
+}
+.controlDesk summary svg {
+  flex: none;
+  transition: transform 0.2s;
+}
+.controlDesk details[open] summary svg {
+  transform: rotate(180deg);
+}
+.controlDesk details[open] {
+  padding-bottom: 16px;
+}
+.controlDesk .workPanel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.controlDesk .workspacePanels {
+  align-items: start;
+}
+.controlDesk input[type="search"] {
+  width: min(100%, 330px);
+  margin-bottom: 8px;
+}
+.controlDesk .fields {
+  margin: 14px 0;
+}
+.controlDesk code {
+  white-space: normal;
+}
+@keyframes controlIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@media (max-width: 650px) {
+  .controlHero {
+    align-items: flex-start;
+    padding: 16px;
+    gap: 10px;
+  }
+  .controlHero > span {
+    height: 36px;
+    width: 36px;
+  }
+  .controlHero h2 {
+    font-size: 18px;
+  }
+  .controlDesk .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .controlDesk .workPanel {
+    padding: 14px;
+  }
+  .controlRow {
+    gap: 10px;
+  }
+  .controlDesk .workBar {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .controlDesk {
+    animation: none;
+  }
+}
+
+.businessLinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(218px, 100%), 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+.businessLinks:empty {
+  display: none;
+}
+.businessLinks a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 14px;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+.businessLinks a:hover,
+.businessLinks a:focus-visible {
+  background: var(--soft);
+  border-color: var(--orange);
+}
+.businessLinks svg {
+  color: var(--orange);
+}
+.businessLinks svg:last-child {
+  margin-left: auto;
+}
+@media (max-width: 600px) {
+  .office .officeSub {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-bottom: 4px;
+  }
+  .office .officeSub a {
+    padding: 10px;
+    font-size: 12px;
+  }
+  .businessLinks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .businessLinks a {
+    font-size: 12px;
+    gap: 6px;
+    padding: 12px 6px;
+    overflow-wrap: anywhere;
+  }
+  .businessLinks svg {
+    flex: none;
+  }
+  .businessLinks svg:last-child {
+    display: none;
+  }
+}
+
+@media screen {
+  html[data-theme="dark"] body .operations:has(.office) {
+    --surface: var(--paper);
+    --edge: var(--line);
+    color-scheme: dark;
+  }
+  html[data-theme="dark"] body .operations:has(.office),
+  html[data-theme="dark"] body .operations .portal.office {
+    background: var(--wash) !important;
+    color: var(--ink) !important;
+  }
+  html[data-theme="dark"] body .operations .portal.office .officeBrand .logo,
+  html[data-theme="dark"]
+    body
+    .operations
+    .portal.office
+    .officeBrand
+    .logo
+    img {
+    background: transparent !important;
+    filter: none;
+    padding: 0;
+  }
+  html[data-theme="dark"]
+    body
+    .operations
+    .portal.office
+    :is(
+      input:not([type="checkbox"], [type="radio"], [type="range"]),
+      textarea,
+      select,
+      option
+    ) {
+    background: var(--wash) !important;
+    border-color: #485670 !important;
+    color: var(--ink) !important;
+  }
+  html[data-theme="dark"]
+    body
+    .operations
+    .portal.office
+    :is(input, textarea)::placeholder {
+    color: var(--muted) !important;
+  }
+  html[data-theme="dark"]
+    body
+    .operations
+    .portal.office
+    :is(.panel, .workPanel, .editPanel, .officeDialog, .boardGrid .panel) {
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+    border-color: var(--line);
+  }
+  html[data-theme="dark"]
+    body
+    .operations
+    .portal.office:not(.pos)
+    :is(mark, .outline, .officeSub [aria-current]) {
+    background: var(--soft) !important;
+    color: #c4ceff !important;
+  }
+  html[data-theme="dark"] body .operations .portal.office:not(.pos) .solid {
+    background: #465ed8 !important;
+    color: #fff !important;
+  }
+  html[data-theme="dark"]
+    body
+    .operations
+    .portal.office:not(.pos)
+    .solid:hover {
+    background: #354ac0 !important;
+  }
+}
+
+.books .workPanel summary {
+  border-top: none;
+  font-size: 16px;
+  font-weight: 650;
+  padding: 6px 0;
+}
+.books .workPanel[open] summary {
+  margin-bottom: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.books .workPanel {
+  margin: 0;
+  min-width: 0;
+  align-self: start;
+}
+.books .workPanel :is(input, textarea, select) {
+  min-width: 0;
+}
+.books :is(.fields, .bookReports, .panel, .field) {
+  min-width: 0;
+}
+.bookRange,
+.bookNav,
+.decisionData {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.bookRange label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  flex: 0 1 200px;
+}
+.bookRange input {
+  width: 100%;
+  min-width: 0;
+}
+.bookNav {
+  margin: 6px 0 18px;
+}
+.bookNav button {
+  padding: 9px 14px;
+  border-radius: 9px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.bookNav button:is(:hover, [aria-pressed="true"]) {
+  background: var(--soft);
+  color: var(--hot);
+  border-color: var(--orange);
+}
+.bookStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 12px 0;
+}
+.bookStats div {
+  padding: 8px 22px;
+  border-left: 2px solid var(--orange);
+}
+.bookStats b {
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.decisionData p {
+  flex: 1 1 150px;
+  background: var(--wash);
+  padding: 10px;
+  border-radius: 8px;
+}
+.decisionData b {
+  display: block;
+  color: var(--ink);
+}
+@media screen {
+  html[data-theme="dark"] body .operations:has(.office) {
+    --muted: #c0ccdf;
+    --ink: #f2f6ff;
+    --paper: #1b2436;
+    --wash: #101724;
+    --line: #37445b;
+    font-family: "Inter Variable", sans-serif;
+    font-weight: 450;
+    font-variant-numeric: tabular-nums;
+  }
+  html[data-theme="dark"]
+    body
+    .operations
+    .office
+    .officeContent
+    :is(h1, h2, h3, strong) {
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  html[data-theme="dark"]
+    body
+    .operations
+    .office
+    .officeContent
+    :is(.field, .workPanel small, .workPanel p, td) {
+    color: var(--muted);
+    font-weight: 460;
+  }
+  html[data-theme="dark"] body .operations .office .officeContent small {
+    font-size: max(12px, 0.88em);
+    line-height: 1.5;
+  }
+  html[data-theme="dark"]
+    body
+    .retail
+    :is(.productInfo, .cartline, .account, .card)
+    small {
+    color: #c3cbd7;
+    font-weight: 450;
+  }
+  html[data-theme="dark"]
+    body
+    .operations
+    .office
+    .officeContent
+    :is(input, select, textarea):focus-visible {
+    outline: 2px solid #9eafff;
+    outline-offset: 2px;
+  }
+  @media (max-width: 640px) {
+    .bookRange label {
+      flex: 1 1 120px;
+      min-width: 0;
+    }
+    .bookNav button {
+      padding: 9px;
+      font-size: 12px;
+    }
+    .books .workBar form {
+      width: 100%;
+    }
+    .books .workPanel summary {
+      font-size: 15px;
+    }
+  }
+}
